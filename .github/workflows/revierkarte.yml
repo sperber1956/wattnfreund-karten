@@ -1,4 +1,5 @@
-# Baut die Revierkarte neu und veröffentlicht sie im Release „revierkarte“.
+# Baut die Revierkarten neu und veröffentlicht sie, je Revier ein Release:
+# „revierkarte“ (Ostfriesland), „revierkarte-elbe“ (Jade, Weser, Elbe, Dithmarschen), „revierkarte-nord“ (Nordfriesland).
 # Läuft vor der Saison (1. April) und zur Saisonmitte (1. Juli), außerdem per Knopf „Run workflow“.
 name: Revierkarte bauen
 
@@ -7,6 +8,11 @@ on:
     - cron: "0 3 1 4,7 *"
   workflow_dispatch:
     inputs:
+      region:
+        description: "Revier"
+        type: choice
+        options: [alle, ostfriesland, elbe, nordfriesland]
+        default: alle
       depths_refresh:
         description: "Tiefenlinien neu beim BSH abrufen (dauert lange)"
         type: boolean
@@ -15,23 +21,36 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: revierkarte
-  cancel-in-progress: false
-
 jobs:
   build:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        region: [ostfriesland, elbe, nordfriesland]
+    concurrency:
+      group: revierkarte-${{ matrix.region }}
+      cancel-in-progress: false
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     steps:
+      - name: Revier auswählen
+        id: pick
+        run: |
+          want="${{ inputs.region || 'alle' }}"
+          if [ "$want" = alle ] || [ "$want" = "${{ matrix.region }}" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; fi
+
       - uses: actions/checkout@v5
+        if: steps.pick.outputs.run == '1'
 
       - name: Speicherplatz schaffen
+        if: steps.pick.outputs.run == '1'
         run: |
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
           df -h /
 
       - name: Werkzeuge installieren
+        if: steps.pick.outputs.run == '1'
         run: |
           sudo apt-get update -q
           sudo apt-get install -yq osmium-tool
@@ -40,25 +59,30 @@ jobs:
           pmtiles version || true
 
       - name: Karte bauen
+        if: steps.pick.outputs.run == '1'
         env:
           THREADS: "4"
+          REGION: ${{ matrix.region }}
           DEPTHS_REFRESH: ${{ inputs.depths_refresh && '1' || '0' }}
           GH_TOKEN: ${{ github.token }}
         run: ./build.sh
 
       - name: Veröffentlichen
+        if: steps.pick.outputs.run == '1'
         env:
           GH_TOKEN: ${{ github.token }}
+          REGION: ${{ matrix.region }}
         run: |
-          gh release view revierkarte >/dev/null 2>&1 || \
-            gh release create revierkarte --title "Revierkarte" --notes "Kartendaten © OpenStreetMap-Mitwirkende, ODbL. Nicht zur Navigation."
+          source ./regions.sh
+          gh release view $TAG >/dev/null 2>&1 || \
+            gh release create $TAG --title "Revierkarte" --notes "Kartendaten © OpenStreetMap-Mitwirkende, ODbL. Nicht zur Navigation."
           # erst die neuen Dateien, zuletzt das Manifest – so lädt niemand eine halb ersetzte Version
-          gh release upload revierkarte out/revierkarte-*.pmtiles out/seezeichen-*.geojson out/tiefenlinien-*.pmtiles --clobber
-          gh release upload revierkarte out/revierkarte.json --clobber
+          gh release upload $TAG out/revierkarte-*.pmtiles out/seezeichen-*.geojson $(ls out/tiefenlinien-*.pmtiles 2>/dev/null) --clobber
+          gh release upload $TAG out/revierkarte.json --clobber
           VERSION=$(python3 -c "import json; print(json.load(open('out/revierkarte.json'))['version'])")
-          gh release edit revierkarte --title "Revierkarte (Stand $VERSION)"
+          gh release edit $TAG --title "Revierkarte $AREA (Stand $VERSION)"
           # ältere Dateien entfernen, die das Manifest nicht mehr nennt
           KEEP=$(python3 -c "import json; print(' '.join(['revierkarte.json'] + [f['name'] for f in json.load(open('out/revierkarte.json'))['files']]))")
-          for a in $(gh release view revierkarte --json assets --jq '.assets[].name'); do
-            case " $KEEP " in *" $a "*) ;; *) echo "entferne $a"; gh release delete-asset revierkarte "$a" -y ;; esac
+          for a in $(gh release view $TAG --json assets --jq '.assets[].name'); do
+            case " $KEEP " in *" $a "*) ;; *) echo "entferne $a"; gh release delete-asset $TAG "$a" -y ;; esac
           done

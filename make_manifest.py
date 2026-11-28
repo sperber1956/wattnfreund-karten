@@ -19,7 +19,8 @@ def sha256(path):
 version, files = sys.argv[1], sys.argv[2:]
 print(json.dumps({
     "version": version,
-    "area": "Ostfriesisches Wattenmeer, Ems bis Jade, Helgoland",
+    "area": os.environ.get("AREA", "Ostfriesisches Wattenmeer, Ems bis Jade, Helgoland"),
     "maxZoom": 15,
+    "bounds": [float(v) for v in os.environ["BOUNDS"].split(",")] if os.environ.get("BOUNDS") else None,
     "files": [{"name": os.path.basename(p), "size": os.path.getsize(p), "sha256": sha256(p)} for p in files],
 }, indent=2, ensure_ascii=False))

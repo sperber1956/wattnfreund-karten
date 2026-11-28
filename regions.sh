@@ -1,0 +1,23 @@
+# Reviere der Offline-Karte – je Revier ein eigenes Release, die App lädt nur, was gebraucht wird.
+# Gebiete überlappen an Jade und Eider, damit Fahrten über die Grenze keine Lücke haben.
+# Setzt TAG, AREA, W/S/E/N, OSM (Geofabrik-Auszüge), MIN_TILES_MB und MIN_SEAMARKS für $REGION.
+case "${REGION:-ostfriesland}" in
+  ostfriesland)
+    TAG=revierkarte; AREA="Ostfriesisches Wattenmeer, Ems bis Jade, Helgoland"
+    W=6.55; S=53.25; E=8.45; N=54.25
+    OSM="germany/niedersachsen germany/schleswig-holstein germany/bremen netherlands/groningen"
+    MIN_TILES_MB=100; MIN_SEAMARKS=2000 ;;
+  elbe)
+    TAG=revierkarte-elbe; AREA="Jade, Weser bis Bremen, Elbe bis Hamburg, Dithmarschen"
+    W=8.30; S=53.05; E=10.05; N=54.35
+    OSM="germany/niedersachsen germany/schleswig-holstein germany/bremen germany/hamburg"
+    MIN_TILES_MB=60; MIN_SEAMARKS=500 ;;
+  nordfriesland)
+    TAG=revierkarte-nord; AREA="Nordfriesland, Eider bis Sylt mit Inseln und Halligen"
+    W=7.95; S=54.25; E=9.10; N=55.10
+    OSM="germany/schleswig-holstein denmark"
+    MIN_TILES_MB=25; MIN_SEAMARKS=300 ;;
+  *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
+esac
+BBOX=$W,$S,$E,$N
+export TAG AREA MIN_TILES_MB MIN_SEAMARKS

@@ -1,8 +1,14 @@
 # Watt'n Freund – Revierkarte
 
-Offline-Karte für die App **Watt'n Freund**: Ostfriesisches Wattenmeer von Borkum und dem Dollart bis zur Jade, dazu Helgoland.
+Offline-Karten für die App **Watt'n Freund**, je Revier ein eigenes Paket (Gebiete in [`regions.sh`](regions.sh)):
 
-Die Dateien liegen im Release [`revierkarte`](../../releases/tag/revierkarte):
+| Revier | Release | Gebiet |
+|---|---|---|
+| Ostfriesland | [`revierkarte`](../../releases/tag/revierkarte) | Borkum und Dollart bis Jade, Helgoland |
+| Weser und Elbe | [`revierkarte-elbe`](../../releases/tag/revierkarte-elbe) | Jade, Weser bis Bremen, Elbe bis Hamburg, Dithmarschen |
+| Nordfriesland | [`revierkarte-nord`](../../releases/tag/revierkarte-nord) | Eider bis Sylt mit Inseln und Halligen |
+
+Die Gebiete überlappen an Jade und Eider. Jedes Release enthält:
 
 | Datei | Inhalt |
 |---|---|
@@ -11,26 +17,31 @@ Die Dateien liegen im Release [`revierkarte`](../../releases/tag/revierkarte):
 | `tiefenlinien-<Datum>.pmtiles` | Tiefenlinien des BSH (Küsten- und Ansteuerungskarten), Zoom 9–14 |
 | `revierkarte.json` | Stand der Daten, Dateigrößen und SHA-256-Prüfsummen |
 
-Die App lädt die Karte unter „Mein Boot → Offline-Karte“ und zeigt sie, wenn kein Netz verfügbar ist.
+Die App lädt die Reviere unter „Mein Boot → Offline-Karte“ und fragt beim Planen einer Route in ein noch nicht
+geladenes Revier nach. Sie zeigt die Karte, wenn kein Netz verfügbar ist.
 
 **Nicht zur Navigation.** Maßgeblich sind amtliche Seekarten, Bekanntmachungen und die Betonnung vor Ort.
 
 ## Neu bauen
 
 **Automatisch:** Die GitHub Action [`Revierkarte bauen`](.github/workflows/revierkarte.yml) baut die Karte
-am 1. April und am 1. Juli neu und veröffentlicht sie, sofern die Prüfung (`check.py`: Zoomstufen,
-Kachelzahl, Größe, Seezeichen) besteht. Von Hand starten: Actions → „Revierkarte bauen“ → „Run workflow“.
+für alle Reviere nacheinander am 1. April und am 1. Juli neu und veröffentlicht sie, sofern die Prüfung (`check.py`: Zoomstufen,
+Kachelzahl, Größe, Seezeichen) besteht. Von Hand starten: Actions → „Revierkarte bauen“ → „Run workflow“, dabei ein Revier oder „alle“ wählen.
 Neue Dateien tragen das Datum im Namen, das Manifest wird zuletzt ersetzt.
 
 Die Tiefenlinien übernimmt die Action aus dem bisherigen Release – die Vermessung ändert sich selten, und der
 BSH-Dienst liefert an GitHub nur sehr langsam. Neu abrufen: beim Start von Hand „Tiefenlinien neu beim BSH
-abrufen“ ankreuzen (bis zu 3 Stunden), oder lokal `DEPTHS_REFRESH=1 ./build.sh`. Die App lädt bei einer neuen
+abrufen“ ankreuzen (bis zu 3 Stunden), oder lokal `DEPTHS_REFRESH=1 ./build.sh`. Ein neues Revier ohne bisherige
+Tiefenlinien versucht den Abruf immer; klappt er nicht in 3 Stunden, erscheint die Karte ohne Tiefenlinien (die App
+holt sie dann online) und der nächste Lauf versucht es erneut. Die App lädt bei einer neuen
 Version nur die Dateien, die sich geändert haben.
 
 **Lokal:** Voraussetzungen Docker (z. B. `colima`), `osmium-tool`, `pmtiles`, Python 3.
 
 ```sh
-./build.sh
+./build.sh                       # Ostfriesland
+REGION=elbe ./build.sh           # Weser und Elbe
+REGION=nordfriesland ./build.sh  # Nordfriesland
 ```
 
 Das Skript lädt die OSM-Auszüge von Geofabrik, importiert sie in einen lokalen

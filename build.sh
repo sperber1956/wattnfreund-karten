@@ -18,7 +18,7 @@ rm -rf out && mkdir -p work out
 
 echo "== OSM-Daten laden"
 for r in $OSM; do
-  curl -sfL -o "work/$(basename $r).osm.pbf" "https://download.geofabrik.de/europe/$r-latest.osm.pbf"
+  curl -fsSL --retry 6 --retry-all-errors --retry-delay 60 -o "work/$(basename $r).osm.pbf" "https://download.geofabrik.de/europe/$r-latest.osm.pbf"
   osmium extract -b $BBOX "work/$(basename $r).osm.pbf" -o "work/cut-$(basename $r).osm.pbf" --overwrite
   rm "work/$(basename $r).osm.pbf"
 done

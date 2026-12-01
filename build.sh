@@ -17,18 +17,34 @@ DEPTHS=tiefenlinien-$VERSION.pmtiles
 rm -rf out && mkdir -p work out
 
 echo "== OSM-Daten laden"
-# Geofabrik lehnt GitHub-Runner teils ab – dann einen lokal vorbereiteten Auszug nehmen (prepare_osm.sh, Release osm-auszuege)
-if [ "${OSM_SOURCE:-auto}" != geofabrik ] && gh release download osm-auszuege -p "osm-${REGION:-ostfriesland}.osm.pbf" -D work --clobber 2>/dev/null; then
-  echo "   vorbereiteter Auszug: $(osmium fileinfo -g header.option.osmosis_replication_timestamp work/osm-${REGION:-ostfriesland}.osm.pbf 2>/dev/null || echo '?')"
-  mv "work/osm-${REGION:-ostfriesland}.osm.pbf" work/revier.osm.pbf
-else
-  rm -f work/cut-*.osm.pbf
-  for r in $OSM; do
-    curl -fsSL --retry 6 --retry-all-errors --retry-delay 60 -o "work/$(basename $r).osm.pbf" "https://download.geofabrik.de/europe/$r-latest.osm.pbf"
-    osmium extract -b $BBOX "work/$(basename $r).osm.pbf" -o "work/cut-$(basename $r).osm.pbf" --overwrite
-    rm "work/$(basename $r).osm.pbf"
+# 1. Geofabrik (Bundesländer, klein) – lehnt GitHub-Runner teils ab (curl 7)
+# 2. Spiegel openstreetmap.fr (nur ganze Länder, täglich aktuell) – Deutschland ~6 GB, wird gleich zugeschnitten
+# 3. zuletzt ein vorbereiteter Auszug im Release osm-auszuege (prepare_osm.sh), höchstens 30 Tage alt
+R=${REGION:-ostfriesland}
+cut_all() {  # $1 Basis-URL, Rest: Auszüge
+  local base=$1; shift; rm -f work/cut-*.osm.pbf
+  for r in "$@"; do
+    local f="work/$(basename $r).osm.pbf"
+    curl -fsSL --retry 2 --retry-all-errors --retry-delay 30 -o "$f" "$base/$r-latest.osm.pbf" || { rm -f "$f"; return 1; }
+    osmium extract -b $BBOX "$f" -o "work/cut-$(basename $r).osm.pbf" --overwrite
+    rm "$f"
   done
   osmium merge work/cut-*.osm.pbf -o work/revier.osm.pbf --overwrite
+}
+# Länder für den Spiegel: germany/niedersachsen → germany, netherlands/groningen → netherlands
+MIRROR=$(for r in $OSM; do echo "${r%%/*}"; done | sort -u)
+if [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.geofabrik.de/europe $OSM; then
+  echo "   Quelle: Geofabrik"
+elif [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.openstreetmap.fr/extracts/europe $MIRROR; then
+  echo "   Quelle: Spiegel openstreetmap.fr ($(echo $MIRROR))"
+else
+  updated=$(gh api "repos/{owner}/{repo}/releases/tags/osm-auszuege" -q ".assets[] | select(.name==\"osm-$R.osm.pbf\") | .updated_at" 2>/dev/null || true)
+  [ -n "$updated" ] || { echo "Keine OSM-Daten: Geofabrik und Spiegel nicht erreichbar, kein vorbereiteter Auszug (prepare_osm.sh)" >&2; exit 7; }
+  age=$(( ($(date -u +%s) - $(date -u -d "$updated" +%s)) / 86400 ))
+  [ $age -le 30 ] || { echo "Vorbereiteter Auszug ist $age Tage alt (> 30) – mit REGION=$R ./prepare_osm.sh erneuern" >&2; exit 7; }
+  gh release download osm-auszuege -p "osm-$R.osm.pbf" -D work --clobber
+  mv "work/osm-$R.osm.pbf" work/revier.osm.pbf
+  echo "   Quelle: vorbereiteter Auszug vom $updated ($age Tage)"
 fi
 
 echo "== Seezeichen"

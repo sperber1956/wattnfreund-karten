@@ -48,6 +48,10 @@ Das Skript lädt die OSM-Auszüge von Geofabrik, importiert sie in einen lokalen
 [OpenStreetMap-Kachelserver](https://github.com/Overv/openstreetmap-tile-server), rendert die Kacheln
 und schreibt Seezeichen und Manifest.
 
+Liegt im Release `osm-auszuege` ein vorbereiteter Auszug `osm-<revier>.osm.pbf`, nimmt das Skript diesen statt
+Geofabrik (abschalten mit `OSM_SOURCE=geofabrik`). Das braucht es, wenn Geofabrik die GitHub-Runner ablehnt
+(curl-Fehler 7): dann lokal `REGION=nordfriesland ./prepare_osm.sh` ausführen – lädt, schneidet zu und lädt hoch.
+
 ## Lizenz
 
 Kartendaten © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), verfügbar unter der

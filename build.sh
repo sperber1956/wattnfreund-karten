@@ -17,12 +17,19 @@ DEPTHS=tiefenlinien-$VERSION.pmtiles
 rm -rf out && mkdir -p work out
 
 echo "== OSM-Daten laden"
-for r in $OSM; do
-  curl -fsSL --retry 6 --retry-all-errors --retry-delay 60 -o "work/$(basename $r).osm.pbf" "https://download.geofabrik.de/europe/$r-latest.osm.pbf"
-  osmium extract -b $BBOX "work/$(basename $r).osm.pbf" -o "work/cut-$(basename $r).osm.pbf" --overwrite
-  rm "work/$(basename $r).osm.pbf"
-done
-osmium merge work/cut-*.osm.pbf -o work/revier.osm.pbf --overwrite
+# Geofabrik lehnt GitHub-Runner teils ab – dann einen lokal vorbereiteten Auszug nehmen (prepare_osm.sh, Release osm-auszuege)
+if [ "${OSM_SOURCE:-auto}" != geofabrik ] && gh release download osm-auszuege -p "osm-${REGION:-ostfriesland}.osm.pbf" -D work --clobber 2>/dev/null; then
+  echo "   vorbereiteter Auszug: $(osmium fileinfo -g header.option.osmosis_replication_timestamp work/osm-${REGION:-ostfriesland}.osm.pbf 2>/dev/null || echo '?')"
+  mv "work/osm-${REGION:-ostfriesland}.osm.pbf" work/revier.osm.pbf
+else
+  rm -f work/cut-*.osm.pbf
+  for r in $OSM; do
+    curl -fsSL --retry 6 --retry-all-errors --retry-delay 60 -o "work/$(basename $r).osm.pbf" "https://download.geofabrik.de/europe/$r-latest.osm.pbf"
+    osmium extract -b $BBOX "work/$(basename $r).osm.pbf" -o "work/cut-$(basename $r).osm.pbf" --overwrite
+    rm "work/$(basename $r).osm.pbf"
+  done
+  osmium merge work/cut-*.osm.pbf -o work/revier.osm.pbf --overwrite
+fi
 
 echo "== Seezeichen"
 osmium tags-filter work/revier.osm.pbf n/seamark:type -o work/seamarks.osm.pbf --overwrite

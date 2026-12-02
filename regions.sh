@@ -1,5 +1,5 @@
 # Reviere der Offline-Karte – je Revier ein eigenes Release, die App lädt nur, was gebraucht wird.
-# Gebiete überlappen an Jade und Eider, damit Fahrten über die Grenze keine Lücke haben.
+# Gebiete überlappen an Jade, Eider, Wismar/Boltenhagen und Stralsund, damit Fahrten über die Grenze keine Lücke haben.
 # Setzt TAG, AREA, W/S/E/N, OSM (Geofabrik-Auszüge), MIN_TILES_MB und MIN_SEAMARKS für $REGION.
 case "${REGION:-ostfriesland}" in
   ostfriesland)
@@ -17,6 +17,21 @@ case "${REGION:-ostfriesland}" in
     W=7.95; S=54.25; E=9.10; N=55.10
     OSM="germany/schleswig-holstein denmark"
     MIN_TILES_MB=25; MIN_SEAMARKS=300 ;;
+  ostsee-west)
+    TAG=revierkarte-ostsee-west; AREA="Ostsee West, Flensburger Förde bis Fehmarn und Lübecker Bucht"
+    W=9.40; S=53.85; E=11.35; N=54.95
+    OSM="germany/schleswig-holstein germany/mecklenburg-vorpommern denmark"
+    MIN_TILES_MB=60; MIN_SEAMARKS=300 ;;
+  ostsee-mitte)
+    TAG=revierkarte-ostsee-mitte; AREA="Ostsee Mitte, Mecklenburger Bucht von Boltenhagen bis zum Darß"
+    W=11.20; S=53.85; E=13.10; N=54.60
+    OSM="germany/schleswig-holstein germany/mecklenburg-vorpommern"
+    MIN_TILES_MB=40; MIN_SEAMARKS=200 ;;
+  ostsee-ost)
+    TAG=revierkarte-ostsee-ost; AREA="Ostsee Ost, Rügen, Hiddensee und Greifswalder Bodden"
+    W=12.95; S=53.95; E=14.30; N=54.75
+    OSM="germany/mecklenburg-vorpommern"
+    MIN_TILES_MB=40; MIN_SEAMARKS=200 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

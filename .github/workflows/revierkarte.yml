@@ -1,5 +1,6 @@
 # Baut die Revierkarten neu und veröffentlicht sie, je Revier ein Release:
-# „revierkarte“ (Ostfriesland), „revierkarte-elbe“ (Jade, Weser, Elbe, Dithmarschen), „revierkarte-nord“ (Nordfriesland).
+# „revierkarte“ (Ostfriesland), „revierkarte-elbe“ (Jade, Weser, Elbe, Dithmarschen), „revierkarte-nord“ (Nordfriesland),
+# „revierkarte-ostsee-west“, „-ostsee-mitte“, „-ostsee-ost“ (deutsche Ostseeküste).
 # Läuft vor der Saison (1. April) und zur Saisonmitte (1. Juli), außerdem per Knopf „Run workflow“.
 name: Revierkarte bauen
 
@@ -11,7 +12,7 @@ on:
       region:
         description: "Revier"
         type: choice
-        options: [alle, ostfriesland, elbe, nordfriesland]
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost]
         default: alle
       depths_refresh:
         description: "Tiefenlinien neu beim BSH abrufen (dauert lange)"
@@ -27,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        region: [ostfriesland, elbe, nordfriesland]
+        region: [ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost]
     concurrency:
       group: revierkarte-${{ matrix.region }}
       cancel-in-progress: false

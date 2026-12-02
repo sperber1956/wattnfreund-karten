@@ -7,8 +7,11 @@ Offline-Karten für die App **Watt'n Freund**, je Revier ein eigenes Paket (Gebi
 | Ostfriesland | [`revierkarte`](../../releases/tag/revierkarte) | Borkum und Dollart bis Jade, Helgoland |
 | Weser und Elbe | [`revierkarte-elbe`](../../releases/tag/revierkarte-elbe) | Jade, Weser bis Bremen, Elbe bis Hamburg, Dithmarschen |
 | Nordfriesland | [`revierkarte-nord`](../../releases/tag/revierkarte-nord) | Eider bis Sylt mit Inseln und Halligen |
+| Ostsee West | [`revierkarte-ostsee-west`](../../releases/tag/revierkarte-ostsee-west) | Flensburger Förde bis Fehmarn und Lübecker Bucht |
+| Ostsee Mitte | [`revierkarte-ostsee-mitte`](../../releases/tag/revierkarte-ostsee-mitte) | Mecklenburger Bucht von Boltenhagen bis zum Darß |
+| Ostsee Ost | [`revierkarte-ostsee-ost`](../../releases/tag/revierkarte-ostsee-ost) | Rügen, Hiddensee und Greifswalder Bodden |
 
-Die Gebiete überlappen an Jade und Eider. Jedes Release enthält:
+Die Gebiete überlappen an Jade und Eider, an der Ostsee bei Boltenhagen/Wismar und Stralsund. Jedes Release enthält:
 
 | Datei | Inhalt |
 |---|---|

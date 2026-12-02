@@ -2,7 +2,7 @@
 # Baut die Revierkarte für Watt'n Freund: OSM-Carto-Kacheln (PMTiles) und Seezeichen (GeoJSON).
 # Voraussetzungen: docker, osmium-tool, pmtiles, python3
 # Ergebnis in out/: revierkarte-<Datum>.pmtiles, seezeichen-<Datum>.geojson, tiefenlinien-<Datum>.pmtiles, revierkarte.json
-# Revier wählen mit REGION=ostfriesland|elbe|nordfriesland (siehe regions.sh), Standard Ostfriesland.
+# Revier wählen mit REGION=ostfriesland|elbe|nordfriesland|ostsee-west|ostsee-mitte|ostsee-ost (siehe regions.sh), Standard Ostfriesland.
 set -euo pipefail
 cd "$(dirname "$0")"
 source ./regions.sh

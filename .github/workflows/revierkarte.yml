@@ -23,12 +23,29 @@ permissions:
   contents: write
 
 jobs:
+  # nur das gewählte Revier bekommt einen Job – leere Matrix-Jobs anderer Reviere würden sonst über die
+  # Concurrency-Gruppe wartende Läufe abbrechen
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      regions: ${{ steps.p.outputs.regions }}
+    steps:
+      - id: p
+        run: |
+          want="${{ inputs.region || 'alle' }}"
+          if [ "$want" = alle ]; then
+            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "regions=[\"$want\"]" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
+    needs: plan
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        region: [ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm]
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
     concurrency:
       group: revierkarte-${{ matrix.region }}
       cancel-in-progress: false
@@ -37,9 +54,7 @@ jobs:
     steps:
       - name: Revier auswählen
         id: pick
-        run: |
-          want="${{ inputs.region || 'alle' }}"
-          if [ "$want" = alle ] || [ "$want" = "${{ matrix.region }}" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; fi
+        run: echo "run=1" >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v5
         if: steps.pick.outputs.run == '1'

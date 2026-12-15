@@ -32,7 +32,33 @@ case "${REGION:-ostfriesland}" in
     W=12.95; S=53.95; E=14.30; N=54.75
     OSM="germany/mecklenburg-vorpommern"
     MIN_TILES_MB=40; MIN_SEAMARKS=200 ;;
+  # Dänemark und Südschweden (Watt'n Freund #24): keine BSH-Tiefenlinien (NO_BSH), Seezeichen aus OpenStreetMap
+  dk-suedsee)
+    TAG=revierkarte-dk-suedsee; AREA="Dänische Südsee und Kleiner Belt, Als bis Langeland"
+    W=9.40; S=54.70; E=10.95; N=55.60
+    OSM="denmark germany/schleswig-holstein"; NO_BSH=1
+    MIN_TILES_MB=25; MIN_SEAMARKS=200 ;;
+  dk-belt)
+    TAG=revierkarte-dk-belt; AREA="Großer Belt, Lolland, Falster und Møn"
+    W=10.60; S=54.50; E=12.65; N=55.45
+    OSM="denmark germany/schleswig-holstein germany/mecklenburg-vorpommern"; NO_BSH=1
+    MIN_TILES_MB=25; MIN_SEAMARKS=150 ;;
+  dk-wattenmeer)
+    TAG=revierkarte-dk-wattenmeer; AREA="Dänisches Wattenmeer, Rømø, Fanø und Esbjerg"
+    W=8.00; S=54.95; E=8.95; N=55.65
+    OSM="denmark germany/schleswig-holstein"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
+  oeresund)
+    TAG=revierkarte-oeresund; AREA="Øresund und Schonen, Kopenhagen bis Simrishamn"
+    W=12.20; S=55.25; E=14.45; N=56.15
+    OSM="denmark sweden"; NO_BSH=1
+    MIN_TILES_MB=40; MIN_SEAMARKS=150 ;;
+  bornholm)
+    TAG=revierkarte-bornholm; AREA="Bornholm und Hanöbucht"
+    W=14.25; S=54.95; E=15.25; N=56.25
+    OSM="denmark sweden"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=80 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N
-export TAG AREA MIN_TILES_MB MIN_SEAMARKS
+export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH

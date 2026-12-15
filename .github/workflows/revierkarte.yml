@@ -12,7 +12,7 @@ on:
       region:
         description: "Revier"
         type: choice
-        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost]
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm]
         default: alle
       depths_refresh:
         description: "Tiefenlinien neu beim BSH abrufen (dauert lange)"
@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        region: [ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost]
+        region: [ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm]
     concurrency:
       group: revierkarte-${{ matrix.region }}
       cancel-in-progress: false

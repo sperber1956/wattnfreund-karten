@@ -55,7 +55,11 @@ python3 build_seamarks.py work/seamarks.geojsonseq "out/$SEAMARKS"
 echo "== Tiefenlinien (BSH)"
 # Die Vermessung ändert sich selten und der BSH-Dienst ist von GitHub aus sehr langsam:
 # normalerweise die bisherige Version übernehmen, neu abrufen nur mit DEPTHS_REFRESH=1 oder wenn keine da ist
-if [ "${DEPTHS_REFRESH:-0}" != 1 ] && gh release download $TAG -p "tiefenlinien-*.pmtiles" -D work --clobber 2>/dev/null; then
+if [ "${NO_BSH:-0}" = 1 ]; then
+  # außerhalb Deutschlands hat das BSH keine Tiefenlinien – nicht 3 Stunden auf den Dienst warten
+  echo "Revier außerhalb des BSH-Gebiets – Karte ohne Tiefenlinien"
+  DEPTHS=
+elif [ "${DEPTHS_REFRESH:-0}" != 1 ] && gh release download $TAG -p "tiefenlinien-*.pmtiles" -D work --clobber 2>/dev/null; then
   echo "übernehme $(ls work/tiefenlinien-*.pmtiles)"
   mv work/tiefenlinien-*.pmtiles "out/$DEPTHS"
 elif timeout ${DEPTHS_TIMEOUT:-3h} python3 fetch_depths.py $W $S $E $N 9 14 work/tiefenlinien.mbtiles; then

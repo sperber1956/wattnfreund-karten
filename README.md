@@ -10,6 +10,13 @@ Offline-Karten für die App **Watt'n Freund**, je Revier ein eigenes Paket (Gebi
 | Ostsee West | [`revierkarte-ostsee-west`](../../releases/tag/revierkarte-ostsee-west) | Flensburger Förde bis Fehmarn und Lübecker Bucht |
 | Ostsee Mitte | [`revierkarte-ostsee-mitte`](../../releases/tag/revierkarte-ostsee-mitte) | Mecklenburger Bucht von Boltenhagen bis zum Darß |
 | Ostsee Ost | [`revierkarte-ostsee-ost`](../../releases/tag/revierkarte-ostsee-ost) | Rügen, Hiddensee und Greifswalder Bodden |
+| Dänische Südsee | [`revierkarte-dk-suedsee`](../../releases/tag/revierkarte-dk-suedsee) | Als bis Langeland, Kleiner Belt |
+| Großer Belt | [`revierkarte-dk-belt`](../../releases/tag/revierkarte-dk-belt) | Großer Belt, Lolland, Falster und Møn |
+| Dänisches Wattenmeer | [`revierkarte-dk-wattenmeer`](../../releases/tag/revierkarte-dk-wattenmeer) | Rømø, Fanø und Esbjerg |
+| Øresund und Schonen | [`revierkarte-oeresund`](../../releases/tag/revierkarte-oeresund) | Kopenhagen, Helsingør, Malmö bis Simrishamn |
+| Bornholm | [`revierkarte-bornholm`](../../releases/tag/revierkarte-bornholm) | Bornholm und Hanöbucht |
+
+Dänemark und Schweden ohne BSH-Tiefenlinien (dort hat das BSH keine Daten); die App zeigt ihre eigenen Tiefenflächen.
 
 Die Gebiete überlappen an Jade und Eider, an der Ostsee bei Boltenhagen/Wismar und Stralsund. Jedes Release enthält:
 

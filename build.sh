@@ -29,7 +29,11 @@ cut_all() {  # $1 Basis-URL, Rest: Auszüge
     osmium extract -b $BBOX "$f" -o "work/cut-$(basename $r).osm.pbf" --overwrite
     rm "$f"
   done
-  osmium merge work/cut-*.osm.pbf -o work/revier.osm.pbf --overwrite
+  # Auszüge verschiedener Länder überlappen; haben sie unterschiedliche Stände, stünde dasselbe Objekt in zwei
+  # Versionen in der Datei (osm2pgsql: „Input data is not ordered“) – time-filter behält je Objekt die neueste
+  osmium merge work/cut-*.osm.pbf -o work/merged.osm.pbf --overwrite
+  osmium time-filter work/merged.osm.pbf -o work/revier.osm.pbf --overwrite
+  rm -f work/merged.osm.pbf
 }
 # Länder für den Spiegel: germany/niedersachsen → germany, netherlands/groningen → netherlands
 MIRROR=$(for r in $OSM; do echo "${r%%/*}"; done | sort -u)

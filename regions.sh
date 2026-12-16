@@ -87,7 +87,28 @@ case "${REGION:-ostfriesland}" in
     W=21.45; S=56.90; E=24.45; N=57.90
     OSM="latvia estonia"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+  # Estland, Finnland, Åland (Watt'n Freund #4): Seezeichen aus OSM; OSM-Auszug vorbereitet (Geofabrik weist GitHub-Runner ab)
+  ee-riga)
+    TAG=revierkarte-ee-riga; AREA="Rigaer Meerbusen Nord, Ruhnu, Kihnu, Pärnu"
+    W=22.90; S=57.70; E=24.60; N=58.45
+    OSM="estonia latvia"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=8; MIN_SEAMARKS=30 ;;
+  ee-nord)
+    TAG=revierkarte-ee-nord; AREA="Hiiumaa bis Tallinn"
+    W=22.30; S=58.85; E=25.10; N=59.65
+    OSM="estonia"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=15; MIN_SEAMARKS=80 ;;
+  fi-sued)
+    TAG=revierkarte-fi-sued; AREA="Finnische Südküste, Hanko bis Helsinki"
+    W=22.70; S=59.65; E=25.20; N=60.25
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  aland)
+    TAG=revierkarte-aland; AREA="Åland, Mariehamn"
+    W=19.60; S=59.85; E=20.40; N=60.25
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=5; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N
-export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH DEPTHS_TIMEOUT
+export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH DEPTHS_TIMEOUT OSM_SOURCE

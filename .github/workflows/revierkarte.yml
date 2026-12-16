@@ -12,7 +12,7 @@ on:
       region:
         description: "Revier"
         type: choice
-        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig]
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga]
         default: alle
       depths_refresh:
         description: "Tiefenlinien neu beim BSH abrufen (dauert lange)"
@@ -34,7 +34,7 @@ jobs:
         run: |
           want="${{ inputs.region || 'alle' }}"
           if [ "$want" = alle ]; then
-            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig"]' >> "$GITHUB_OUTPUT"
+            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga"]' >> "$GITHUB_OUTPUT"
           else
             echo "regions=[\"$want\"]" >> "$GITHUB_OUTPUT"
           fi

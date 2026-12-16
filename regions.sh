@@ -58,7 +58,25 @@ case "${REGION:-ostfriesland}" in
     W=14.25; S=54.95; E=15.25; N=56.25
     OSM="denmark sweden"; NO_BSH=1
     MIN_TILES_MB=10; MIN_SEAMARKS=80 ;;
+  # Polen (Watt'n Freund #231): Seezeichen aus OpenStreetMap
+  pl-haff)
+    TAG=revierkarte-pl-haff; AREA="Stettiner Haff mit Usedom und Świnoujście"
+    W=13.60; S=53.40; E=14.85; N=54.10
+    OSM="poland germany/mecklenburg-vorpommern"
+    # deutsche Haffseite hat BSH-Tiefenlinien; Dienst derzeit oft nicht erreichbar – nicht 3 h warten
+    DEPTHS_TIMEOUT=15m
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  pl-west)
+    TAG=revierkarte-pl-west; AREA="Westpommern, Dziwnów bis Darłowo"
+    W=14.65; S=53.95; E=16.55; N=54.60
+    OSM="poland"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
+  pl-danzig)
+    TAG=revierkarte-pl-danzig; AREA="Pommern und Danziger Bucht, Ustka bis Gdańsk"
+    W=16.45; S=54.25; E=19.00; N=54.95
+    OSM="poland"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N
-export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH
+export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH DEPTHS_TIMEOUT

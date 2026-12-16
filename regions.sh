@@ -76,6 +76,17 @@ case "${REGION:-ostfriesland}" in
     W=16.45; S=54.25; E=19.00; N=54.95
     OSM="poland"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  # Lettland (Watt'n Freund #4): Seezeichen aus OpenStreetMap
+  lv-kurland)
+    TAG=revierkarte-lv-kurland; AREA="Kurland, Liepāja bis Ventspils"
+    W=20.80; S=56.40; E=21.75; N=57.55
+    OSM="latvia lithuania"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=30 ;;
+  lv-riga)
+    TAG=revierkarte-lv-riga; AREA="Irbenstraße und Rigaer Meerbusen, Ventspils bis Riga und Salacgrīva"
+    W=21.45; S=56.90; E=24.45; N=57.90
+    OSM="latvia estonia"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

@@ -113,6 +113,12 @@ case "${REGION:-ostfriesland}" in
     W=21.20; S=59.70; E=22.45; N=60.47
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  # Norwegen (Watt'n Freund #4): Seezeichen aus OSM; OSM-Auszug vorbereitet
+  no-sued)
+    TAG=revierkarte-no-sued; AREA="Norwegische Südküste, Mandal bis Larvik"
+    W=7.30; S=57.95; E=10.25; N=59.12
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

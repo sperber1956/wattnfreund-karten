@@ -108,6 +108,11 @@ case "${REGION:-ostfriesland}" in
     W=19.60; S=59.85; E=20.40; N=60.25
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=5; MIN_SEAMARKS=40 ;;
+  fi-turku)
+    TAG=revierkarte-fi-turku; AREA="Schärenmeer, Utö bis Turku"
+    W=21.20; S=59.70; E=22.45; N=60.47
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

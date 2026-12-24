@@ -119,6 +119,37 @@ case "${REGION:-ostfriesland}" in
     W=7.30; S=57.95; E=10.25; N=59.12
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  # Schweden (Watt'n Freund #570): Seezeichen aus OpenStreetMap
+  se-west)
+    TAG=revierkarte-se-west; AREA="Schwedische Westküste Süd, Båstad bis Göteborg"
+    W=11.55; S=56.30; E=12.95; N=57.60
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  se-bohus)
+    TAG=revierkarte-se-bohus; AREA="Bohuslän, Göteborg bis Strömstad"
+    W=10.90; S=57.55; E=12.05; N=59.15
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  se-blekinge)
+    TAG=revierkarte-se-blekinge; AREA="Blekinge, Sölvesborg bis Kristianopel"
+    W=14.55; S=55.90; E=16.30; N=56.45
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
+  se-kalmar)
+    TAG=revierkarte-se-kalmar; AREA="Kalmarsund und Öland, Bergkvara bis Figeholm"
+    W=15.90; S=56.20; E=17.20; N=57.45
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
+  se-ost)
+    TAG=revierkarte-se-ost; AREA="Schwedische Ostküste, Västervik bis Nynäshamn"
+    W=16.30; S=57.45; E=18.10; N=58.95
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=150 ;;
+  se-stockholm)
+    TAG=revierkarte-se-stockholm; AREA="Stockholmer Schären, Nynäshamn bis Arholma"
+    W=17.60; S=58.90; E=19.30; N=59.95
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

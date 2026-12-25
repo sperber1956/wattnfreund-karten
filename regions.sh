@@ -180,6 +180,11 @@ case "${REGION:-ostfriesland}" in
     W=7.30; S=57.95; E=10.25; N=59.12
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  no-oslofjord)
+    TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
+    W=10.00; S=58.85; E=11.20; N=59.95
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=300 ;;
   # Schweden (Watt'n Freund #570): Seezeichen aus OpenStreetMap
   se-west)
     TAG=revierkarte-se-west; AREA="Schwedische Westküste Süd, Båstad bis Göteborg"

@@ -4,7 +4,7 @@
 case "${REGION:-ostfriesland}" in
   ostfriesland)
     TAG=revierkarte; AREA="Ostfriesisches Wattenmeer, Ems bis Jade, Helgoland"
-    W=6.55; S=53.25; E=8.45; N=54.25
+    W=6.55; S=53.20; E=8.45; N=54.25
     OSM="germany/niedersachsen germany/schleswig-holstein germany/bremen netherlands/groningen"
     MIN_TILES_MB=100; MIN_SEAMARKS=2000 ;;
   elbe)
@@ -50,7 +50,7 @@ case "${REGION:-ostfriesland}" in
     MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
   oeresund)
     TAG=revierkarte-oeresund; AREA="Øresund und Schonen, Kopenhagen bis Simrishamn"
-    W=12.20; S=55.25; E=14.45; N=56.15
+    W=12.20; S=55.25; E=14.45; N=56.35
     OSM="denmark sweden"; NO_BSH=1
     MIN_TILES_MB=40; MIN_SEAMARKS=150 ;;
   bornholm)
@@ -94,8 +94,8 @@ case "${REGION:-ostfriesland}" in
     OSM="estonia latvia"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=8; MIN_SEAMARKS=30 ;;
   ee-nord)
-    TAG=revierkarte-ee-nord; AREA="Hiiumaa bis Tallinn"
-    W=22.30; S=58.85; E=25.10; N=59.65
+    TAG=revierkarte-ee-nord; AREA="Hiiumaa, Tallinn bis Käsmu"
+    W=22.30; S=58.85; E=26.40; N=59.75
     OSM="estonia"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=15; MIN_SEAMARKS=80 ;;
   fi-sued)
@@ -110,7 +110,7 @@ case "${REGION:-ostfriesland}" in
     MIN_TILES_MB=5; MIN_SEAMARKS=40 ;;
   fi-turku)
     TAG=revierkarte-fi-turku; AREA="Schärenmeer, Utö bis Turku"
-    W=21.20; S=59.70; E=22.45; N=60.47
+    W=21.20; S=59.70; E=22.45; N=60.50
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   # Finnische Westküste (Watt'n Freund #621)
@@ -125,6 +125,41 @@ case "${REGION:-ostfriesland}" in
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
   # Norwegen (Watt'n Freund #4): Seezeichen aus OSM; OSM-Auszug vorbereitet
+  dk-nord)
+    TAG=revierkarte-dk-nord; AREA="Nordjütland, Skagen, Læsø und Frederikshavn"
+    W=9.85; S=56.95; E=11.25; N=57.80
+    OSM="denmark"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=80 ;;
+  dk-limfjord)
+    TAG=revierkarte-dk-limfjord; AREA="Limfjord, Thyborøn bis Hals, Jütlands Westküste bis Hvide Sande"
+    W=8.05; S=55.95; E=10.40; N=57.20
+    OSM="denmark"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  dk-kattegat)
+    TAG=revierkarte-dk-kattegat; AREA="Kattegat, Aarhus-Bucht, Djursland, Samsø bis Vejle, Anholt"
+    W=9.50; S=55.65; E=11.60; N=56.80
+    OSM="denmark"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  dk-seeland-nord)
+    TAG=revierkarte-dk-seeland-nord; AREA="Nordseeland, Isefjord, Roskilde, Sejerø und Kalundborg"
+    W=10.90; S=55.45; E=12.25; N=56.05
+    OSM="denmark"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=80 ;;
+  se-gotland)
+    TAG=revierkarte-se-gotland; AREA="Gotland, Visby, Slite und Fårösund"
+    W=18.00; S=57.10; E=19.20; N=57.95
+    OSM="sweden"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=30 ;;
+  fi-ost)
+    TAG=revierkarte-fi-ost; AREA="Finnische Südküste Ost, Porvoo bis Hamina"
+    W=25.30; S=60.10; E=27.50; N=60.60
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=15; MIN_SEAMARKS=100 ;;
+  lt)
+    TAG=revierkarte-lt; AREA="Litauen, Klaipėda und Nida"
+    W=20.90; S=55.25; E=21.25; N=55.80
+    OSM="lithuania"; NO_BSH=1
+    MIN_TILES_MB=2; MIN_SEAMARKS=15 ;;
   no-sued)
     TAG=revierkarte-no-sued; AREA="Norwegische Südküste, Mandal bis Larvik"
     W=7.30; S=57.95; E=10.25; N=59.12
@@ -153,7 +188,7 @@ case "${REGION:-ostfriesland}" in
     MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
   se-ost)
     TAG=revierkarte-se-ost; AREA="Schwedische Ostküste, Västervik bis Nynäshamn"
-    W=16.30; S=57.45; E=18.10; N=58.95
+    W=16.30; S=57.45; E=18.20; N=58.95
     OSM="sweden"; NO_BSH=1
     MIN_TILES_MB=15; MIN_SEAMARKS=150 ;;
   se-stockholm)

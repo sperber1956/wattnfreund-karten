@@ -135,6 +135,11 @@ case "${REGION:-ostfriesland}" in
     W=23.90; S=64.35; E=25.80; N=66.00
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=10; MIN_SEAMARKS=60 ;;
+  ee-saaremaa)
+    TAG=revierkarte-ee-saaremaa; AREA="Saaremaa, Muhu und Väinameri, Kuressaare bis Virtsu"
+    W=21.75; S=57.85; E=23.80; N=58.75
+    OSM="estonia"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
   dk-nord)
     TAG=revierkarte-dk-nord; AREA="Nordjütland, Skagen, Læsø und Frederikshavn"
     W=9.85; S=56.95; E=11.25; N=57.80

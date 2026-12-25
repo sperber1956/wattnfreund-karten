@@ -104,8 +104,8 @@ case "${REGION:-ostfriesland}" in
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   aland)
-    TAG=revierkarte-aland; AREA="Åland, Mariehamn"
-    W=19.60; S=59.85; E=20.40; N=60.25
+    TAG=revierkarte-aland; AREA="Åland, Mariehamn bis Kumlinge und Signilskär"
+    W=19.25; S=59.80; E=21.00; N=60.45
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=5; MIN_SEAMARKS=40 ;;
   fi-turku)
@@ -113,6 +113,17 @@ case "${REGION:-ostfriesland}" in
     W=21.20; S=59.70; E=22.45; N=60.47
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  # Finnische Westküste (Watt'n Freund #621)
+  fi-west)
+    TAG=revierkarte-fi-west; AREA="Finnische Westküste Süd, Kustavi bis Merikarvia"
+    W=20.90; S=60.45; E=21.90; N=61.95
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
+  fi-vaasa)
+    TAG=revierkarte-fi-vaasa; AREA="Finnische Westküste Nord, Kristinestad bis Vaasa"
+    W=20.80; S=61.90; E=21.90; N=63.25
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
   # Norwegen (Watt'n Freund #4): Seezeichen aus OSM; OSM-Auszug vorbereitet
   no-sued)
     TAG=revierkarte-no-sued; AREA="Norwegische Südküste, Mandal bis Larvik"

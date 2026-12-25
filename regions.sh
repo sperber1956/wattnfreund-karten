@@ -125,6 +125,16 @@ case "${REGION:-ostfriesland}" in
     OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=10; MIN_SEAMARKS=100 ;;
   # Norwegen (Watt'n Freund #4): Seezeichen aus OSM; OSM-Auszug vorbereitet
+  fi-kvarken)
+    TAG=revierkarte-fi-kvarken; AREA="Kvarken und Bottenwiek Süd, Jakobstad, Kokkola bis Kalajoki"
+    W=21.80; S=63.20; E=24.00; N=64.40
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=60 ;;
+  fi-oulu)
+    TAG=revierkarte-fi-oulu; AREA="Bottenwiek Nord, Raahe, Oulu, Kemi bis Tornio"
+    W=23.90; S=64.35; E=25.80; N=66.00
+    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=60 ;;
   dk-nord)
     TAG=revierkarte-dk-nord; AREA="Nordjütland, Skagen, Læsø und Frederikshavn"
     W=9.85; S=56.95; E=11.25; N=57.80

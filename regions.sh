@@ -200,6 +200,11 @@ case "${REGION:-ostfriesland}" in
     W=5.90; S=59.95; E=7.20; N=60.65
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
+  no-fjordane)
+    TAG=revierkarte-no-fjordane; AREA="Küste von Fedje über Florø und Måløy bis Stad"
+    W=4.40; S=60.80; E=5.60; N=62.20
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95

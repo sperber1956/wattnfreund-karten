@@ -195,6 +195,11 @@ case "${REGION:-ostfriesland}" in
     W=4.60; S=59.60; E=6.20; N=60.80
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
+  no-hardanger)
+    TAG=revierkarte-no-hardanger; AREA="Hardangerfjord mit Sørfjord bis Odda und Eidfjord"
+    W=5.90; S=59.95; E=7.20; N=60.65
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95

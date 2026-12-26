@@ -180,6 +180,11 @@ case "${REGION:-ostfriesland}" in
     W=7.30; S=57.95; E=10.25; N=59.12
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  no-sorvest)
+    TAG=revierkarte-no-sorvest; AREA="Lindesnes, Lista und Flekkefjord bis Egersund"
+    W=5.55; S=57.90; E=7.35; N=58.60
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95

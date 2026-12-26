@@ -12,7 +12,7 @@ on:
       region:
         description: "Revier"
         type: choice
-        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga, ee-riga, ee-nord, fi-sued, aland, fi-turku, fi-west, fi-vaasa, fi-kvarken, fi-oulu, ee-saaremaa, dk-nord, dk-limfjord, dk-kattegat, dk-seeland-nord, se-gotland, fi-ost, lt, no-sued, no-oslofjord, no-sorvest, no-rogaland, no-hordaland, se-west, se-bohus, se-blekinge, se-kalmar, se-ost, se-stockholm]
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga, ee-riga, ee-nord, fi-sued, aland, fi-turku, fi-west, fi-vaasa, fi-kvarken, fi-oulu, ee-saaremaa, dk-nord, dk-limfjord, dk-kattegat, dk-seeland-nord, se-gotland, fi-ost, lt, no-sued, no-oslofjord, no-sorvest, no-rogaland, no-hordaland, no-hardanger, se-west, se-bohus, se-blekinge, se-kalmar, se-ost, se-stockholm]
         default: alle
       depths_refresh:
         description: "Tiefenlinien neu beim BSH abrufen (dauert lange)"
@@ -34,7 +34,7 @@ jobs:
         run: |
           want="${{ inputs.region || 'alle' }}"
           if [ "$want" = alle ]; then
-            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga","ee-riga","ee-nord","fi-sued","aland","fi-turku","fi-west","fi-vaasa","fi-kvarken","fi-oulu","ee-saaremaa","dk-nord","dk-limfjord","dk-kattegat","dk-seeland-nord","se-gotland","fi-ost","lt","no-sued","no-oslofjord","no-sorvest","no-rogaland","no-hordaland","se-west","se-bohus","se-blekinge","se-kalmar","se-ost","se-stockholm"]' >> "$GITHUB_OUTPUT"
+            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga","ee-riga","ee-nord","fi-sued","aland","fi-turku","fi-west","fi-vaasa","fi-kvarken","fi-oulu","ee-saaremaa","dk-nord","dk-limfjord","dk-kattegat","dk-seeland-nord","se-gotland","fi-ost","lt","no-sued","no-oslofjord","no-sorvest","no-rogaland","no-hordaland","no-hardanger","se-west","se-bohus","se-blekinge","se-kalmar","se-ost","se-stockholm"]' >> "$GITHUB_OUTPUT"
           else
             echo "regions=[\"$want\"]" >> "$GITHUB_OUTPUT"
           fi

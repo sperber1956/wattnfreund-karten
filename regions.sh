@@ -185,6 +185,11 @@ case "${REGION:-ostfriesland}" in
     W=5.55; S=57.90; E=7.35; N=58.60
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  no-rogaland)
+    TAG=revierkarte-no-rogaland; AREA="Jæren, Stavanger, Ryfylke und Karmøy bis Haugesund"
+    W=4.90; S=58.60; E=6.40; N=59.60
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95

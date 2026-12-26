@@ -190,6 +190,11 @@ case "${REGION:-ostfriesland}" in
     W=4.90; S=58.60; E=6.40; N=59.60
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
+  no-hordaland)
+    TAG=revierkarte-no-hordaland; AREA="Sunnhordland, Bømlo, Stord und Bergen"
+    W=4.60; S=59.60; E=6.20; N=60.80
+    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95

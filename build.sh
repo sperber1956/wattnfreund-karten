@@ -87,6 +87,8 @@ echo "== Kacheln rendern (Zoom $ZMIN–$ZMAX)"
 docker run -d --name wf-tiles -p 8080:80 -e THREADS=$THREADS -v wf-osm:/data/database/ $IMAGE run >/dev/null
 until curl -sf -o /dev/null --max-time 300 http://localhost:8080/tile/8/132/82.png; do sleep 5; done
 python3 fetch_tiles.py $W $S $E $N $ZMIN $ZMAX work/revierkarte.mbtiles
+# Randkacheln außerhalb des Revierrahmens durchsichtig (Watt'n Freund #713), sonst verdecken sie das Nachbarrevier
+python3 mask_edges.py work/revierkarte.mbtiles $W $S $E $N
 docker rm -f wf-tiles >/dev/null
 pmtiles convert work/revierkarte.mbtiles "out/$TILES"
 

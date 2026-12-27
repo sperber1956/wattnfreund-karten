@@ -1,0 +1,85 @@
+# Vorhandene Revierkarten nachbessern, ohne neu zu rendern (Watt'n Freund #713): Randkacheln außerhalb des
+# Revierrahmens werden durchsichtig, damit sie Nachbarrevier und Grundkarte nicht mehr verdecken. Neue Karten
+# maskiert build.sh selbst; dieser Workflow ist für die bereits veröffentlichten Releases.
+name: Randkacheln maskieren
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Revier"
+        type: choice
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga, ee-riga, ee-nord, fi-sued, aland, fi-turku, fi-west, fi-vaasa, fi-kvarken, fi-oulu, ee-saaremaa, dk-nord, dk-limfjord, dk-kattegat, dk-seeland-nord, se-gotland, fi-ost, lt, no-sued, no-oslofjord, no-sorvest, no-rogaland, no-hordaland, no-hardanger, no-fjordane, se-west, se-bohus, se-blekinge, se-kalmar, se-ost, se-stockholm, fr-azur, fr-provence, fr-rhone, fr-corse]
+        default: alle
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      regions: ${{ steps.p.outputs.regions }}
+    steps:
+      - id: p
+        run: |
+          want="${{ inputs.region }}"
+          if [ "$want" = alle ]; then
+            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga","ee-riga","ee-nord","fi-sued","aland","fi-turku","fi-west","fi-vaasa","fi-kvarken","fi-oulu","ee-saaremaa","dk-nord","dk-limfjord","dk-kattegat","dk-seeland-nord","se-gotland","fi-ost","lt","no-sued","no-oslofjord","no-sorvest","no-rogaland","no-hordaland","no-hardanger","no-fjordane","se-west","se-bohus","se-blekinge","se-kalmar","se-ost","se-stockholm","fr-azur","fr-provence","fr-rhone","fr-corse"]' >> "$GITHUB_OUTPUT"
+          else
+            echo "regions=[\"$want\"]" >> "$GITHUB_OUTPUT"
+          fi
+
+  mask:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    concurrency:
+      group: revierkarte-${{ matrix.region }}
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Werkzeuge installieren
+        run: |
+          pip install -q pillow pmtiles
+          curl -sfL https://github.com/protomaps/go-pmtiles/releases/download/v1.31.2/go-pmtiles_1.31.2_Linux_x86_64.tar.gz \
+            | sudo tar -xz -C /usr/local/bin pmtiles
+
+      - name: Maskieren und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REGION: ${{ matrix.region }}
+        run: |
+          set -euo pipefail
+          source ./regions.sh
+          mkdir -p work out
+          gh release download $TAG -p revierkarte.json -O work/alt.json --clobber
+          OLD=$(python3 -c "import json; print([f['name'] for f in json.load(open('work/alt.json'))['files'] if f['name'].startswith('revierkarte') and f['name'].endswith('.pmtiles')][0])")
+          echo "$REGION: $OLD, Rahmen $W $S $E $N"
+          gh release download $TAG -p "$OLD" -D work --clobber
+          python3 mask_edges.py --pmtiles "work/$OLD" work/r.mbtiles $W $S $E $N
+          NEW="revierkarte-$(date -u +%Y-%m-%dT%H%M).pmtiles"
+          pmtiles convert work/r.mbtiles "out/$NEW"
+          ls -la "work/$OLD" "out/$NEW"
+          python3 - "$NEW" <<'EOF'
+          import hashlib, json, os, sys, time
+          new = sys.argv[1]; p = "out/" + new
+          m = json.load(open("work/alt.json"))
+          h = hashlib.sha256()
+          with open(p, "rb") as f:
+              for c in iter(lambda: f.read(1 << 20), b""): h.update(c)
+          m["files"] = [f for f in m["files"] if not (f["name"].startswith("revierkarte") and f["name"].endswith(".pmtiles"))]
+          m["files"].insert(0, {"name": new, "size": os.path.getsize(p), "sha256": h.hexdigest()})
+          m["version"] = time.strftime("%Y-%m-%dT%H%M", time.gmtime())
+          json.dump(m, open("out/revierkarte.json", "w"), indent=2, ensure_ascii=False)
+          EOF
+          cat out/revierkarte.json
+          gh release upload $TAG "out/$NEW" --clobber
+          gh release upload $TAG out/revierkarte.json --clobber
+          gh release delete-asset $TAG "$OLD" -y

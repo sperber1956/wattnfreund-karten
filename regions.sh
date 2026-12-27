@@ -252,6 +252,11 @@ case "${REGION:-ostfriesland}" in
     W=4.90; S=43.00; E=5.90; N=43.45
     OSM="france/provence-alpes-cote-d-azur"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  fr-rhone)
+    TAG=revierkarte-fr-rhone; AREA="Camargue und Étang de Berre, Port-Saint-Louis bis Saint-Chamas"
+    W=4.40; S=43.30; E=5.25; N=43.60
+    OSM="france/provence-alpes-cote-d-azur"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

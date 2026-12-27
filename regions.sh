@@ -257,6 +257,11 @@ case "${REGION:-ostfriesland}" in
     W=4.40; S=43.30; E=5.25; N=43.60
     OSM="france/provence-alpes-cote-d-azur"; NO_BSH=1
     MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
+  fr-corse)
+    TAG=revierkarte-fr-corse; AREA="Korsika, Bastia, Calvi, Ajaccio, Bonifacio und Porto-Vecchio"
+    W=8.50; S=41.30; E=9.60; N=43.05
+    OSM="france/corse"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

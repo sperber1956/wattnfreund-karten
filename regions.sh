@@ -241,6 +241,12 @@ case "${REGION:-ostfriesland}" in
     W=17.60; S=58.90; E=19.30; N=59.95
     OSM="sweden"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=200 ;;
+  # Frankreich (Watt'n Freund #651): Seezeichen aus OpenStreetMap, keine BSH-Tiefenlinien
+  fr-azur)
+    TAG=revierkarte-fr-azur; AREA="Côte d'Azur, Menton und Monaco bis Toulon"
+    W=5.70; S=42.95; E=7.60; N=43.85
+    OSM="france/provence-alpes-cote-d-azur monaco"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

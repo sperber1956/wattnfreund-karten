@@ -247,6 +247,11 @@ case "${REGION:-ostfriesland}" in
     W=5.70; S=42.95; E=7.60; N=43.85
     OSM="france/provence-alpes-cote-d-azur monaco"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+  fr-provence)
+    TAG=revierkarte-fr-provence; AREA="Provence, Toulon und Bandol bis Marseille"
+    W=4.90; S=43.00; E=5.90; N=43.45
+    OSM="france/provence-alpes-cote-d-azur"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

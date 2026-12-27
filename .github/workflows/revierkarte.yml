@@ -94,6 +94,10 @@ jobs:
             gh release create $TAG --title "Revierkarte" --notes "Kartendaten © OpenStreetMap-Mitwirkende, ODbL. Nicht zur Navigation."
           # erst die neuen Dateien, zuletzt das Manifest – so lädt niemand eine halb ersetzte Version
           gh release upload $TAG out/revierkarte-*.pmtiles out/seezeichen-*.geojson $(ls out/tiefenlinien-*.pmtiles 2>/dev/null) --clobber
+          # #667: Netz-Dateien (netz-*) baut das App-Repo und hängt sie an – aus dem bisherigen Manifest übernehmen
+          if gh release download $TAG -p revierkarte.json -O alt.json --clobber 2>/dev/null; then
+            python3 -c "import json; a=json.load(open('alt.json')); n=json.load(open('out/revierkarte.json')); k={f['name'] for f in n['files']}; n['files']+=[f for f in a.get('files',[]) if f['name'].startswith('netz-') and f['name'] not in k]; json.dump(n,open('out/revierkarte.json','w'),indent=2,ensure_ascii=False)"
+          fi
           gh release upload $TAG out/revierkarte.json --clobber
           VERSION=$(python3 -c "import json; print(json.load(open('out/revierkarte.json'))['version'])")
           gh release edit $TAG --title "Revierkarte $AREA (Stand $VERSION)"

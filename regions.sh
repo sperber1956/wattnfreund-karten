@@ -262,6 +262,11 @@ case "${REGION:-ostfriesland}" in
     W=8.50; S=41.30; E=9.60; N=43.05
     OSM="france/corse"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  fr-occitanie)
+    TAG=revierkarte-fr-occitanie; AREA="Languedoc-Roussillon, Port-Camargue und Sète bis Cerbère"
+    W=2.95; S=42.40; E=4.25; N=43.62
+    OSM="france/languedoc-roussillon"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

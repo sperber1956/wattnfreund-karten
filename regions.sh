@@ -297,6 +297,11 @@ case "${REGION:-ostfriesland}" in
     W=-1.75; S=37.30; E=-0.60; N=37.90
     OSM="spain/murcia"; NO_BSH=1
     MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
+  es-almeria)
+    TAG=revierkarte-es-almeria; AREA="Almería, Villaricos bis Adra"
+    W=-3.15; S=36.55; E=-1.55; N=37.45
+    OSM="spain/andalucia"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

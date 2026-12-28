@@ -287,6 +287,11 @@ case "${REGION:-ostfriesland}" in
     W=-0.45; S=39.30; E=0.65; N=40.60
     OSM="spain/valencia"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+  es-costablanca)
+    TAG=revierkarte-es-costablanca; AREA="Valencia Süd und Costa Blanca, Gandia bis Pilar de la Horadada"
+    W=-0.85; S=37.80; E=0.40; N=39.30
+    OSM="spain/valencia"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

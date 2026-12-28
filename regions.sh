@@ -292,6 +292,11 @@ case "${REGION:-ostfriesland}" in
     W=-0.85; S=37.80; E=0.40; N=39.30
     OSM="spain/valencia"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+  es-murcia)
+    TAG=revierkarte-es-murcia; AREA="Murcia, San Pedro del Pinatar bis Águilas"
+    W=-1.75; S=37.30; E=-0.60; N=37.90
+    OSM="spain/murcia"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

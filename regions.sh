@@ -267,6 +267,11 @@ case "${REGION:-ostfriesland}" in
     W=2.95; S=42.40; E=4.25; N=43.62
     OSM="france/languedoc-roussillon"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  es-costabrava)
+    TAG=revierkarte-es-costabrava; AREA="Costa Brava, Portbou bis Blanes"
+    W=2.70; S=41.62; E=3.35; N=42.48
+    OSM="spain/cataluna"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

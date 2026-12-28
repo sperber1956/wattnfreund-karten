@@ -1,0 +1,27 @@
+# Prüft nur, ob der Météo-France-Schlüssel (Secret METEOFRANCE_API_KEY) für die abonnierten APIs gilt.
+# Gibt je API nur den HTTP-Status und die Antwortgröße aus, nie den Schlüssel oder Daten. Watt'n Freund #488
+name: Météo-France prüfen
+on: workflow_dispatch
+permissions: {}
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Zugang je API prüfen
+        env:
+          KEY: ${{ secrets.METEOFRANCE_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Secret METEOFRANCE_API_KEY fehlt"; exit 1; fi
+          B=https://public-api.meteofrance.fr/public
+          fail=0
+          while read name url; do
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H "apikey: $KEY" "$B/$url" || echo 000)
+            echo "$name: HTTP $code, $(wc -c < /tmp/r) Bytes"
+            [ "$code" = 200 ] || fail=1
+          done <<'L'
+          AROME arome/1.0/wcs/MF-NWP-HIGHRES-AROME-001-FRANCE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
+          ARPEGE arpege/1.0/wcs/MF-NWP-GLOBAL-ARPEGE-01-EUROPE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
+          AROME-PI aromepi/1.0/wcs/MF-NWP-HIGHRES-AROMEPI-001-FRANCE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
+          L
+          exit $fail

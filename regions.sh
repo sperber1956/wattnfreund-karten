@@ -312,6 +312,11 @@ case "${REGION:-ostfriesland}" in
     W=1.10; S=38.60; E=1.70; N=39.15
     OSM="spain/islas-baleares"; NO_BSH=1
     MIN_TILES_MB=8; MIN_SEAMARKS=20 ;;
+  es-mallorca)
+    TAG=revierkarte-es-mallorca; AREA="Mallorca mit Cabrera"
+    W=2.25; S=39.10; E=3.55; N=40.00
+    OSM="spain/islas-baleares"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

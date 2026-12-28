@@ -272,6 +272,16 @@ case "${REGION:-ostfriesland}" in
     W=2.70; S=41.62; E=3.35; N=42.48
     OSM="spain/cataluna"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;  # OSM hat an der Costa Brava nur ≈ 90 Seezeichen (Stand 12/2026)
+  es-barcelona)
+    TAG=revierkarte-es-barcelona; AREA="Maresme, Barcelona und Garraf, Blanes bis Torredembarra"
+    W=1.35; S=41.08; E=2.85; N=41.70
+    OSM="spain/cataluna"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+  es-ebre)
+    TAG=revierkarte-es-ebre; AREA="Tarragona, Costa Daurada und Ebro-Delta"
+    W=0.45; S=40.48; E=1.45; N=41.18
+    OSM="spain/cataluna"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

@@ -282,6 +282,11 @@ case "${REGION:-ostfriesland}" in
     W=0.45; S=40.48; E=1.45; N=41.18
     OSM="spain/cataluna"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+  es-azahar)
+    TAG=revierkarte-es-azahar; AREA="Costa del Azahar und Valencia, Vinaròs bis Valencia"
+    W=-0.45; S=39.30; E=0.65; N=40.60
+    OSM="spain/valencia"; NO_BSH=1
+    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

@@ -302,6 +302,11 @@ case "${REGION:-ostfriesland}" in
     W=-3.15; S=36.55; E=-1.55; N=37.45
     OSM="spain/andalucia"; NO_BSH=1
     MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
+  es-costadelsol)
+    TAG=revierkarte-es-costadelsol; AREA="Granada, Málaga und Costa del Sol, Motril bis La Línea"
+    W=-5.45; S=36.05; E=-2.95; N=36.85
+    OSM="spain/andalucia"; NO_BSH=1
+    MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

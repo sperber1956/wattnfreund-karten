@@ -271,7 +271,7 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-costabrava; AREA="Costa Brava, Portbou bis Blanes"
     W=2.70; S=41.62; E=3.35; N=42.48
     OSM="spain/cataluna"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;  # OSM hat an der Costa Brava nur ≈ 90 Seezeichen (Stand 12/2026)
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

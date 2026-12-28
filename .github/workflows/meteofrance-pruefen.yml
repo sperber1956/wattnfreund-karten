@@ -1,6 +1,6 @@
-# Prüft nur, ob der Météo-France-Schlüssel (Secret METEOFRANCE_API_KEY) für die abonnierten APIs gilt.
+# Prüft nur, ob die Wetter-Schlüssel (Secrets METEOFRANCE_API_KEY, AEMET_API_KEY) gelten.
 # Gibt je API nur den HTTP-Status und die Antwortgröße aus, nie den Schlüssel oder Daten. Watt'n Freund #488
-name: Météo-France prüfen
+name: Wetter-Schlüssel prüfen
 on: workflow_dispatch
 permissions: {}
 jobs:
@@ -23,5 +23,23 @@ jobs:
           AROME arome/1.0/wcs/MF-NWP-HIGHRES-AROME-001-FRANCE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
           ARPEGE arpege/1.0/wcs/MF-NWP-GLOBAL-ARPEGE-01-EUROPE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
           AROME-PI aromepi/1.0/wcs/MF-NWP-HIGHRES-AROMEPI-001-FRANCE-WCS/GetCapabilities?service=WCS&version=2.0.1&language=eng
+          L
+          exit $fail
+      - name: AEMET OpenData prüfen
+        if: always()
+        env:
+          KEY: ${{ secrets.AEMET_API_KEY }}
+        run: |
+          if [ -z "$KEY" ]; then echo "Secret AEMET_API_KEY fehlt"; exit 1; fi
+          B=https://opendata.aemet.es/opendata/api
+          fail=0
+          while read name url; do
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H "api_key: $KEY" "$B/$url" || echo 000)
+            estado=$(python3 -c "import json;print(json.load(open('/tmp/r')).get('estado'))" 2>/dev/null || echo "?")
+            echo "$name: HTTP $code, estado $estado"
+            [ "$code" = 200 ] && [ "$estado" = 200 ] || fail=1
+          done <<'L'
+          AEMET-Stationen valores/climatologicos/inventarioestaciones/todasestaciones
+          AEMET-Küste prediccion/maritima/costera/costa/42
           L
           exit $fail

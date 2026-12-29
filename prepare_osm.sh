@@ -12,7 +12,10 @@ for r in $OSM; do
   rm "work/prep/$(basename $r).osm.pbf"
 done
 OUT="work/prep/osm-$REGION.osm.pbf"
-osmium merge work/prep/cut-*.osm.pbf -o "$OUT" --overwrite
+# verschiedene Auszüge können dasselbe Objekt in verschiedenen Versionen enthalten (osm2pgsql: „Input data is not ordered“)
+osmium merge work/prep/cut-*.osm.pbf -o work/prep/merged.osm.pbf --overwrite
+osmium time-filter work/prep/merged.osm.pbf -o "$OUT" --overwrite
+rm -f work/prep/merged.osm.pbf work/prep/cut-*.osm.pbf
 ls -lh "$OUT"
 gh release view osm-auszuege >/dev/null 2>&1 || \
   gh release create osm-auszuege --title "OSM-Auszüge" --notes "Zugeschnittene Geofabrik-Auszüge je Revier für den Kartenbau. © OpenStreetMap-Mitwirkende, ODbL."

@@ -25,7 +25,7 @@ case "${REGION:-ostfriesland}" in
   ostsee-mitte)
     TAG=revierkarte-ostsee-mitte; AREA="Ostsee Mitte, Mecklenburger Bucht von Boltenhagen bis zum Darß"
     W=11.20; S=53.85; E=13.10; N=54.60
-    OSM="germany/schleswig-holstein germany/mecklenburg-vorpommern"
+    OSM="germany/schleswig-holstein germany/mecklenburg-vorpommern denmark"
     MIN_TILES_MB=40; MIN_SEAMARKS=200 ;;
   ostsee-ost)
     TAG=revierkarte-ostsee-ost; AREA="Ostsee Ost, Rügen, Hiddensee und Greifswalder Bodden"
@@ -133,7 +133,7 @@ case "${REGION:-ostfriesland}" in
   fi-oulu)
     TAG=revierkarte-fi-oulu; AREA="Bottenwiek Nord, Raahe, Oulu, Kemi bis Tornio"
     W=23.90; S=64.35; E=25.80; N=66.00
-    OSM="finland"; NO_BSH=1; OSM_SOURCE=prepared
+    OSM="finland sweden"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=10; MIN_SEAMARKS=60 ;;
   ee-saaremaa)
     TAG=revierkarte-ee-saaremaa; AREA="Saaremaa, Muhu und Väinameri, Kuressaare bis Virtsu"
@@ -208,18 +208,18 @@ case "${REGION:-ostfriesland}" in
   no-oslofjord)
     TAG=revierkarte-no-oslofjord; AREA="Oslofjord, Sandefjord und Hvaler bis Oslo"
     W=10.00; S=58.85; E=11.20; N=59.95
-    OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
+    OSM="norway sweden"; NO_BSH=1; OSM_SOURCE=prepared
     MIN_TILES_MB=20; MIN_SEAMARKS=300 ;;
   # Schweden (Watt'n Freund #570): Seezeichen aus OpenStreetMap
   se-west)
     TAG=revierkarte-se-west; AREA="Schwedische Westküste Süd, Båstad bis Göteborg"
     W=11.55; S=56.30; E=12.95; N=57.60
-    OSM="sweden"; NO_BSH=1
+    OSM="sweden denmark"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   se-bohus)
     TAG=revierkarte-se-bohus; AREA="Bohuslän, Göteborg bis Strömstad"
     W=10.90; S=57.55; E=12.05; N=59.15
-    OSM="sweden"; NO_BSH=1
+    OSM="sweden norway"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   se-blekinge)
     TAG=revierkarte-se-blekinge; AREA="Blekinge, Sölvesborg bis Kristianopel"
@@ -245,7 +245,7 @@ case "${REGION:-ostfriesland}" in
   fr-azur)
     TAG=revierkarte-fr-azur; AREA="Côte d'Azur, Menton und Monaco bis Toulon"
     W=5.70; S=42.95; E=7.60; N=43.85
-    OSM="france/provence-alpes-cote-d-azur monaco"; NO_BSH=1
+    OSM="france/provence-alpes-cote-d-azur monaco italy/nord-ovest"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
   fr-provence)
     TAG=revierkarte-fr-provence; AREA="Provence, Toulon und Bandol bis Marseille"
@@ -265,12 +265,12 @@ case "${REGION:-ostfriesland}" in
   fr-occitanie)
     TAG=revierkarte-fr-occitanie; AREA="Languedoc-Roussillon, Port-Camargue und Sète bis Cerbère"
     W=2.95; S=42.40; E=4.25; N=43.62
-    OSM="france/languedoc-roussillon"; NO_BSH=1
+    OSM="france/languedoc-roussillon spain/cataluna"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
   es-costabrava)
     TAG=revierkarte-es-costabrava; AREA="Costa Brava, Portbou bis Blanes"
     W=2.70; S=41.62; E=3.35; N=42.48
-    OSM="spain/cataluna"; NO_BSH=1
+    OSM="spain/cataluna france/languedoc-roussillon"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;  # OSM hat an der Costa Brava nur ≈ 90 Seezeichen (Stand 12/2026)
   es-barcelona)
     TAG=revierkarte-es-barcelona; AREA="Maresme, Barcelona und Garraf, Blanes bis Torredembarra"
@@ -280,22 +280,22 @@ case "${REGION:-ostfriesland}" in
   es-ebre)
     TAG=revierkarte-es-ebre; AREA="Tarragona, Costa Daurada und Ebro-Delta"
     W=0.45; S=40.48; E=1.45; N=41.18
-    OSM="spain/cataluna"; NO_BSH=1
+    OSM="spain/cataluna spain/valencia"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   es-azahar)
     TAG=revierkarte-es-azahar; AREA="Costa del Azahar und Valencia, Vinaròs bis Valencia"
     W=-0.45; S=39.30; E=0.65; N=40.60
-    OSM="spain/valencia"; NO_BSH=1
+    OSM="spain/valencia spain/aragon"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   es-costablanca)
     TAG=revierkarte-es-costablanca; AREA="Valencia Süd und Costa Blanca, Gandia bis Pilar de la Horadada"
     W=-0.85; S=37.80; E=0.40; N=39.30
-    OSM="spain/valencia"; NO_BSH=1
+    OSM="spain/valencia spain/murcia"; NO_BSH=1
     MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
   es-murcia)
     TAG=revierkarte-es-murcia; AREA="Murcia, San Pedro del Pinatar bis Águilas"
     W=-1.75; S=37.30; E=-0.60; N=37.90
-    OSM="spain/murcia"; NO_BSH=1
+    OSM="spain/murcia spain/valencia spain/andalucia"; NO_BSH=1
     MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
   es-almeria)
     TAG=revierkarte-es-almeria; AREA="Almería, Villaricos bis Adra"
@@ -325,7 +325,7 @@ case "${REGION:-ostfriesland}" in
   it-ligurien)
     TAG=revierkarte-it-ligurien; AREA="Ligurien, Ventimiglia bis La Spezia"
     W=7.45; S=43.70; E=10.10; N=44.45
-    OSM="italy/nord-ovest italy/centro"; NO_BSH=1  # Ostrand 10,10 liegt in der Toskana
+    OSM="italy/nord-ovest italy/centro france/provence-alpes-cote-d-azur monaco"; NO_BSH=1  # Ostrand 10,10 liegt in der Toskana
     MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
   it-toskana)
     TAG=revierkarte-it-toskana; AREA="Toskana, Carrara bis Argentario, Elba, Capraia und Giglio"

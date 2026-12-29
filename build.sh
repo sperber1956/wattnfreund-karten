@@ -38,9 +38,9 @@ cut_all() {  # $1 Basis-URL, Rest: Auszüge
 # Länder für den Spiegel: germany/niedersachsen → germany, netherlands/groningen → netherlands
 MIRROR=$(for r in $OSM; do echo "${r%%/*}"; done | sort -u)
 if [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.geofabrik.de/europe $OSM; then
-  echo "   Quelle: Geofabrik"
+  echo "   Quelle: Geofabrik"; POLY_SRC="$OSM"
 elif [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.openstreetmap.fr/extracts/europe $MIRROR; then
-  echo "   Quelle: Spiegel openstreetmap.fr ($(echo $MIRROR))"
+  echo "   Quelle: Spiegel openstreetmap.fr ($(echo $MIRROR))"; POLY_SRC="$MIRROR"
 else
   updated=$(gh api "repos/{owner}/{repo}/releases/tags/osm-auszuege" -q ".assets[] | select(.name==\"osm-$R.osm.pbf\") | .updated_at" 2>/dev/null || true)
   [ -n "$updated" ] || { echo "Keine OSM-Daten: Geofabrik und Spiegel nicht erreichbar, kein vorbereiteter Auszug (prepare_osm.sh)" >&2; exit 7; }
@@ -48,7 +48,7 @@ else
   [ $age -le 30 ] || { echo "Vorbereiteter Auszug ist $age Tage alt (> 30) – mit REGION=$R ./prepare_osm.sh erneuern" >&2; exit 7; }
   gh release download osm-auszuege -p "osm-$R.osm.pbf" -D work --clobber
   mv "work/osm-$R.osm.pbf" work/revier.osm.pbf
-  echo "   Quelle: vorbereiteter Auszug vom $updated ($age Tage)"
+  echo "   Quelle: vorbereiteter Auszug vom $updated ($age Tage)"; POLY_SRC="$OSM"
 fi
 
 echo "== Seezeichen"
@@ -94,6 +94,13 @@ pmtiles convert work/revierkarte.mbtiles "out/$TILES"
 
 echo "== Prüfen"
 python3 check.py work/revierkarte.mbtiles "out/$TILES" "out/$SEAMARKS" ${DEPTHS:+"out/$DEPTHS"}
+# Rahmen über die Auszüge hinaus → leere Landkacheln über dem Nachbarrevier (La Spezia, 29.12.2026)
+mkdir -p work/poly; POLYS=()
+for r in $POLY_SRC; do
+  f="work/poly/$(echo $r | tr / _).poly"
+  curl -fsSL --retry 2 -o "$f" "https://download.geofabrik.de/europe/$r.poly" && POLYS+=("$f") || echo "   Grenze $r nicht abrufbar"
+done
+python3 check_leer.py work/revierkarte.mbtiles "${POLYS[@]}"
 
 echo "== Manifest"
 BOUNDS=$BBOX python3 make_manifest.py "$VERSION" "out/$TILES" "out/$SEAMARKS" ${DEPTHS:+"out/$DEPTHS"} > out/revierkarte.json

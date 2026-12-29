@@ -322,6 +322,16 @@ case "${REGION:-ostfriesland}" in
     W=3.75; S=39.78; E=4.36; N=40.12
     OSM="spain/islas-baleares"; NO_BSH=1
     MIN_TILES_MB=8; MIN_SEAMARKS=20 ;;
+  it-ligurien)
+    TAG=revierkarte-it-ligurien; AREA="Ligurien, Ventimiglia bis La Spezia"
+    W=7.45; S=43.70; E=10.10; N=44.45
+    OSM="italy/nord-ovest"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
+  it-toskana)
+    TAG=revierkarte-it-toskana; AREA="Toskana, Carrara bis Argentario, Elba, Capraia und Giglio"
+    W=9.75; S=42.30; E=11.35; N=44.10
+    OSM="italy/centro"; NO_BSH=1
+    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

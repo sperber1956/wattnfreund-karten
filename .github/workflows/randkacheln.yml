@@ -9,7 +9,7 @@ on:
       region:
         description: "Revier"
         type: choice
-        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga, ee-riga, ee-nord, fi-sued, aland, fi-turku, fi-west, fi-vaasa, fi-kvarken, fi-oulu, ee-saaremaa, dk-nord, dk-limfjord, dk-kattegat, dk-seeland-nord, se-gotland, fi-ost, lt, no-sued, no-oslofjord, no-sorvest, no-rogaland, no-hordaland, no-hardanger, no-fjordane, se-west, se-bohus, se-blekinge, se-kalmar, se-ost, se-stockholm, fr-azur, fr-provence, fr-rhone, fr-corse, fr-occitanie, es-costabrava, es-barcelona, es-ebre, es-azahar, es-costablanca, es-murcia, es-almeria, es-costadelsol, es-ibiza, es-mallorca, es-menorca]
+        options: [alle, ostfriesland, elbe, nordfriesland, ostsee-west, ostsee-mitte, ostsee-ost, dk-suedsee, dk-belt, dk-wattenmeer, oeresund, bornholm, pl-haff, pl-west, pl-danzig, lv-kurland, lv-riga, ee-riga, ee-nord, fi-sued, aland, fi-turku, fi-west, fi-vaasa, fi-kvarken, fi-oulu, ee-saaremaa, dk-nord, dk-limfjord, dk-kattegat, dk-seeland-nord, se-gotland, fi-ost, lt, no-sued, no-oslofjord, no-sorvest, no-rogaland, no-hordaland, no-hardanger, no-fjordane, se-west, se-bohus, se-blekinge, se-kalmar, se-ost, se-stockholm, fr-azur, fr-provence, fr-rhone, fr-corse, fr-occitanie, es-costabrava, es-barcelona, es-ebre, es-azahar, es-costablanca, es-murcia, es-almeria, es-costadelsol, es-ibiza, es-mallorca, es-menorca, it-ligurien, it-toskana]
         default: alle
 
 permissions:
@@ -25,7 +25,7 @@ jobs:
         run: |
           want="${{ inputs.region }}"
           if [ "$want" = alle ]; then
-            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga","ee-riga","ee-nord","fi-sued","aland","fi-turku","fi-west","fi-vaasa","fi-kvarken","fi-oulu","ee-saaremaa","dk-nord","dk-limfjord","dk-kattegat","dk-seeland-nord","se-gotland","fi-ost","lt","no-sued","no-oslofjord","no-sorvest","no-rogaland","no-hordaland","no-hardanger","no-fjordane","se-west","se-bohus","se-blekinge","se-kalmar","se-ost","se-stockholm","fr-azur","fr-provence","fr-rhone","fr-corse","fr-occitanie","es-costabrava","es-barcelona","es-ebre","es-azahar","es-costablanca","es-murcia","es-almeria","es-costadelsol","es-ibiza","es-mallorca","es-menorca"]' >> "$GITHUB_OUTPUT"
+            echo 'regions=["ostfriesland","elbe","nordfriesland","ostsee-west","ostsee-mitte","ostsee-ost","dk-suedsee","dk-belt","dk-wattenmeer","oeresund","bornholm","pl-haff","pl-west","pl-danzig","lv-kurland","lv-riga","ee-riga","ee-nord","fi-sued","aland","fi-turku","fi-west","fi-vaasa","fi-kvarken","fi-oulu","ee-saaremaa","dk-nord","dk-limfjord","dk-kattegat","dk-seeland-nord","se-gotland","fi-ost","lt","no-sued","no-oslofjord","no-sorvest","no-rogaland","no-hordaland","no-hardanger","no-fjordane","se-west","se-bohus","se-blekinge","se-kalmar","se-ost","se-stockholm","fr-azur","fr-provence","fr-rhone","fr-corse","fr-occitanie","es-costabrava","es-barcelona","es-ebre","es-azahar","es-costablanca","es-murcia","es-almeria","es-costadelsol","es-ibiza","es-mallorca","es-menorca","it-ligurien","it-toskana"]' >> "$GITHUB_OUTPUT"
           else
             echo "regions=[\"$want\"]" >> "$GITHUB_OUTPUT"
           fi

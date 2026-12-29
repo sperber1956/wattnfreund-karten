@@ -25,7 +25,7 @@ cut_all() {  # $1 Basis-URL, Rest: Auszüge
   local base=$1; shift; rm -f work/cut-*.osm.pbf
   for r in "$@"; do
     local f="work/$(basename $r).osm.pbf"
-    curl -fsSL --retry 2 --retry-all-errors --retry-delay 30 -o "$f" "$base/$r-latest.osm.pbf" || { rm -f "$f"; return 1; }
+    curl -fsSL --connect-timeout 30 --speed-limit 50000 --speed-time 120 --retry 2 --retry-all-errors --retry-delay 30 -o "$f" "$base/$r-latest.osm.pbf" || { rm -f "$f"; return 1; }
     osmium extract -b $BBOX "$f" -o "work/cut-$(basename $r).osm.pbf" --overwrite
     rm "$f"
   done

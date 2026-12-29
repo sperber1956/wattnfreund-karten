@@ -98,7 +98,10 @@ python3 check.py work/revierkarte.mbtiles "out/$TILES" "out/$SEAMARKS" ${DEPTHS:
 mkdir -p work/poly; POLYS=()
 for r in $POLY_SRC; do
   f="work/poly/$(echo $r | tr / _).poly"
-  curl -fsSL --retry 2 -o "$f" "https://download.geofabrik.de/europe/$r.poly" && POLYS+=("$f") || echo "   Grenze $r nicht abrufbar"
+  # Geofabrik lehnt die Runner manchmal ab (curl 7) → Grenze vom Spiegel (dort nur ganze Länder, wie $MIRROR)
+  if curl -fsSL --retry 2 -o "$f" "https://download.geofabrik.de/europe/$r.poly" || \
+     curl -fsSL --retry 2 -o "$f" "https://download.openstreetmap.fr/polygons/europe/$r.poly"; then POLYS+=("$f")
+  else echo "   Grenze $r nicht abrufbar"; fi
 done
 python3 check_leer.py work/revierkarte.mbtiles "${POLYS[@]}"
 

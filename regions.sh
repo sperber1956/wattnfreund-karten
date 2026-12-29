@@ -325,12 +325,12 @@ case "${REGION:-ostfriesland}" in
   it-ligurien)
     TAG=revierkarte-it-ligurien; AREA="Ligurien, Ventimiglia bis La Spezia"
     W=7.45; S=43.70; E=10.10; N=44.45
-    OSM="italy/nord-ovest"; NO_BSH=1
+    OSM="italy/nord-ovest italy/centro"; NO_BSH=1  # Ostrand 10,10 liegt in der Toskana
     MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
   it-toskana)
     TAG=revierkarte-it-toskana; AREA="Toskana, Carrara bis Argentario, Elba, Capraia und Giglio"
     W=9.75; S=42.30; E=11.35; N=44.10
-    OSM="italy/centro"; NO_BSH=1
+    OSM="italy/centro italy/nord-ovest"; NO_BSH=1  # Rahmen reicht bis La Spezia (Ligurien); ohne nord-ovest dort leere Landkacheln
     MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac

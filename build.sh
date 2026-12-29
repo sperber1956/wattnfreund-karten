@@ -59,6 +59,14 @@ python3 build_seamarks.py work/seamarks.geojsonseq "out/$SEAMARKS"
 echo "== Tiefenlinien (BSH)"
 # Die Vermessung ändert sich selten und der BSH-Dienst ist von GitHub aus sehr langsam:
 # normalerweise die bisherige Version übernehmen, neu abrufen nur mit DEPTHS_REFRESH=1 oder wenn keine da ist
+# Schranke: deutsches Revier ohne Tiefenlinien im Release → sofort abbrechen statt 3 Stunden am BSH-Dienst zu laden.
+# Tiefenlinien vorher außerhalb holen (fetch_depths.py, z. B. vom Rechner zu Hause) und als tiefenlinien-*.pmtiles hochladen;
+# ausdrücklich doch hier laden mit DEPTHS_FETCH=1 (oder DEPTHS_REFRESH=1).
+if [ "${NO_BSH:-0}" != 1 ] && [ "${DEPTHS_REFRESH:-0}" != 1 ] && [ "${DEPTHS_FETCH:-0}" != 1 ] \
+   && ! gh release view $TAG --json assets -q '.assets[].name' 2>/dev/null | grep -q '^tiefenlinien-.*\.pmtiles$'; then
+  echo "::error::$TAG hat keine tiefenlinien-*.pmtiles im Release. Erst Tiefenlinien außerhalb abrufen und hochladen (oder DEPTHS_FETCH=1 setzen)."
+  exit 3
+fi
 if [ "${NO_BSH:-0}" = 1 ]; then
   # außerhalb Deutschlands hat das BSH keine Tiefenlinien – nicht 3 Stunden auf den Dienst warten
   echo "Revier außerhalb des BSH-Gebiets – Karte ohne Tiefenlinien"

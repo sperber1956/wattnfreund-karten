@@ -373,6 +373,11 @@ case "${REGION:-ostfriesland}" in
     W=22.70; S=37.15; E=24.15; N=38.05
     OSM="greece"; NO_BSH=1
     MIN_TILES_MB=8; MIN_SEAMARKS=60 ;;
+  gr-kykladen)
+    TAG=revierkarte-gr-kykladen; AREA="Kykladen: Kythnos bis Amorgos"
+    W=24.25; S=36.25; E=25.95; N=37.95
+    OSM="greece"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

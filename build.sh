@@ -39,6 +39,11 @@ cut_all() {  # $1 Basis-URL, Rest: Auszüge
 MIRROR=$(for r in $OSM; do echo "${r%%/*}"; done | sort -u)
 if [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.geofabrik.de/europe $OSM; then
   echo "   Quelle: Geofabrik"; POLY_SRC="$OSM"
+# Geofabrik lehnt Runner oft nur kurz ab; der Spiegel hat nicht alle Länder (Griechenland fehlt, 404) – daher erst
+# nach einer längeren Pause noch einmal Geofabrik
+elif [ "${OSM_SOURCE:-auto}" != prepared ] && echo "   Geofabrik nicht erreichbar, neuer Versuch in 5 Minuten" && sleep 300 && \
+     cut_all https://download.geofabrik.de/europe $OSM; then
+  echo "   Quelle: Geofabrik (zweiter Versuch)"; POLY_SRC="$OSM"
 elif [ "${OSM_SOURCE:-auto}" != prepared ] && cut_all https://download.openstreetmap.fr/extracts/europe $MIRROR; then
   echo "   Quelle: Spiegel openstreetmap.fr ($(echo $MIRROR))"; POLY_SRC="$MIRROR"
 else

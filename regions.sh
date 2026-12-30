@@ -337,6 +337,26 @@ case "${REGION:-ostfriesland}" in
     W=13.45; S=44.75; E=14.25; N=45.65
     OSM="croatia slovenia italy/nord-est"; NO_BSH=1  # Nordwestecke liegt im Golf von Triest (Italien)
     MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  hr-kvarner)
+    TAG=revierkarte-hr-kvarner; AREA="Kvarner, Rijeka bis Silba"
+    W=13.86; S=44.28; E=14.98; N=45.38
+    OSM="croatia"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  hr-norddalmatien)
+    TAG=revierkarte-hr-norddalmatien; AREA="Norddalmatien, Novalja bis Kap Ploča"
+    W=14.58; S=43.44; E=16.04; N=44.62
+    OSM="croatia"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  hr-mitteldalmatien)
+    TAG=revierkarte-hr-mitteldalmatien; AREA="Mitteldalmatien, Trogir bis Sućuraj"
+    W=15.84; S=42.92; E=17.29; N=43.61
+    OSM="croatia bosnia-herzegovina"; NO_BSH=1  # Neum (BiH) am Ostrand
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  hr-sueddalmatien)
+    TAG=revierkarte-hr-sueddalmatien; AREA="Süddalmatien, Korčula bis Cavtat"
+    W=16.52; S=42.52; E=18.30; N=43.18
+    OSM="croatia bosnia-herzegovina montenegro"; NO_BSH=1  # Neum (BiH), Bucht von Kotor (ME) am Südostrand
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

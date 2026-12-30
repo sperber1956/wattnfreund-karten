@@ -368,6 +368,11 @@ case "${REGION:-ostfriesland}" in
     W=20.30; S=37.60; E=21.10; N=38.95
     OSM="greece"; NO_BSH=1
     MIN_TILES_MB=8; MIN_SEAMARKS=80 ;;
+  gr-saronisch)
+    TAG=revierkarte-gr-saronisch; AREA="Attika, Saronischer und Argolischer Golf"
+    W=22.70; S=37.15; E=24.15; N=38.05
+    OSM="greece"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=60 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

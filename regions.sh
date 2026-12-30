@@ -357,6 +357,17 @@ case "${REGION:-ostfriesland}" in
     W=16.52; S=42.52; E=18.30; N=43.18
     OSM="croatia bosnia-herzegovina montenegro"; NO_BSH=1  # Neum (BiH), Bucht von Kotor (ME) am Südostrand
     MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  # Griechenland (Watt'n Freund #651, Etappe G1 Ionisch): Seezeichen aus OSM, Tiefen nur EMODnet, alle Strecken ungeprüft
+  gr-korfu)
+    TAG=revierkarte-gr-korfu; AREA="Korfu, Paxos und Preveza"
+    W=19.55; S=38.85; E=20.85; N=39.90
+    OSM="greece albania"; NO_BSH=1  # albanische Küste gegenüber Korfu
+    MIN_TILES_MB=8; MIN_SEAMARKS=80 ;;
+  gr-ionisch)
+    TAG=revierkarte-gr-ionisch; AREA="Lefkada, Meganisi, Ithaka, Kefalonia und Zakynthos"
+    W=20.30; S=37.60; E=21.10; N=38.95
+    OSM="greece"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=80 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

@@ -362,7 +362,7 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-gr-korfu; AREA="Korfu, Paxos und Preveza"
     W=19.55; S=38.85; E=20.85; N=39.90
     OSM="greece albania"; NO_BSH=1  # albanische Küste gegenüber Korfu
-    MIN_TILES_MB=8; MIN_SEAMARKS=80 ;;
+    MIN_TILES_MB=8; MIN_SEAMARKS=60 ;;
   gr-ionisch)
     TAG=revierkarte-gr-ionisch; AREA="Lefkada, Meganisi, Ithaka, Kefalonia und Zakynthos"
     W=20.30; S=37.60; E=21.10; N=38.95

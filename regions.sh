@@ -378,6 +378,11 @@ case "${REGION:-ostfriesland}" in
     W=24.25; S=36.25; E=25.95; N=37.95
     OSM="greece"; NO_BSH=1
     MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+  gr-dodekanes)
+    TAG=revierkarte-gr-dodekanes; AREA="Dodekanes: Leros bis Rhodos"
+    W=26.40; S=35.85; E=28.30; N=37.45
+    OSM="greece turkey"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

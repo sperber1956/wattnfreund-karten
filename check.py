@@ -37,9 +37,18 @@ size = os.path.getsize(pmtiles)
 if size < int(os.environ.get("MIN_TILES_MB", "100")) * 1_000_000:
     errors.append(f"PMTiles nur {size // 1_000_000} MB")
 
-n = len(json.load(open(seamarks, encoding="utf-8"))["features"])
-if n < int(os.environ.get("MIN_SEAMARKS", "2000")):
-    errors.append(f"nur {n} Seezeichen")
+# Tonnen/Baken und Feuer getrennt: die Prüfung soll einen kaputten Kartenauszug erkennen.
+# Feuer (k == "light") zählen nicht für MIN_SEAMARKS, sonst gleichen viele Leuchtfeuer fehlende Tonnen aus.
+feats = json.load(open(seamarks, encoding="utf-8"))["features"]
+kinds = [f.get("properties", {}).get("k") for f in feats]
+n_light = kinds.count("light")
+n_wreck = kinds.count("wreck")          # Wracks sind weder Tonne noch Feuer
+n_mark = len(feats) - n_light - n_wreck
+n = len(feats)
+if n_mark < int(os.environ.get("MIN_SEAMARKS", "2000")):
+    errors.append(f"nur {n_mark} Tonnen/Baken (Grenze {os.environ.get('MIN_SEAMARKS', '2000')})")
+if n_light < int(os.environ.get("MIN_LIGHTS") or 0):
+    errors.append(f"nur {n_light} Feuer (Grenze {os.environ.get('MIN_LIGHTS')})")
 
 if depths:
     dsize = os.path.getsize(depths)
@@ -47,7 +56,7 @@ if depths:
         errors.append(f"Tiefenlinien nur {dsize // 1000} kB")
     print(f"Tiefenlinien {dsize // 1_000_000} MB")
 
-print(f"{total} Kacheln, {size // 1_000_000} MB, {n} Seezeichen")
+print(f"{total} Kacheln, {size // 1_000_000} MB, {n_mark} Tonnen/Baken, {n_light} Feuer, {n_wreck} Wracks")
 if errors:
     print("FEHLER: " + "; ".join(errors))
     sys.exit(1)

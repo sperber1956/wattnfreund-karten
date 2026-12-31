@@ -70,7 +70,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-pl-west; AREA="Westpommern, Dziwnów bis Darłowo"
     W=14.65; S=53.95; E=16.55; N=54.60
     OSM="poland"; NO_BSH=1
-    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 25 Tonnen/Baken, 45 Feuer, 2 Wracks
+    MIN_TILES_MB=10; MIN_SEAMARKS=22; MIN_LIGHTS=40 ;;
   pl-danzig)
     TAG=revierkarte-pl-danzig; AREA="Pommern und Danziger Bucht, Ustka bis Gdańsk"
     W=16.45; S=54.25; E=19.00; N=54.95
@@ -139,7 +140,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-ee-saaremaa; AREA="Saaremaa, Muhu und Väinameri, Kuressaare bis Virtsu"
     W=21.75; S=57.85; E=23.80; N=58.75
     OSM="estonia"; NO_BSH=1; OSM_SOURCE=prepared
-    MIN_TILES_MB=10; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 28 Tonnen/Baken, 49 Feuer, 15 Wracks
+    MIN_TILES_MB=10; MIN_SEAMARKS=25; MIN_LIGHTS=44 ;;
   dk-nord)
     TAG=revierkarte-dk-nord; AREA="Nordjütland, Skagen, Læsø und Frederikshavn"
     W=9.85; S=56.95; E=11.25; N=57.80
@@ -199,7 +201,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-no-hardanger; AREA="Hardangerfjord mit Sørfjord bis Odda und Eidfjord"
     W=5.90; S=59.95; E=7.20; N=60.65
     OSM="norway"; NO_BSH=1; OSM_SOURCE=prepared
-    MIN_TILES_MB=10; MIN_SEAMARKS=50 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 44 Tonnen/Baken, 10 Feuer, 0 Wracks
+    MIN_TILES_MB=10; MIN_SEAMARKS=39; MIN_LIGHTS=9 ;;
   no-fjordane)
     TAG=revierkarte-no-fjordane; AREA="Küste von Fedje über Florø und Måløy bis Stad"
     W=4.40; S=60.80; E=5.60; N=62.20
@@ -246,12 +249,14 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-fr-azur; AREA="Côte d'Azur, Menton und Monaco bis Toulon"
     W=5.70; S=42.95; E=7.60; N=43.85
     OSM="france/provence-alpes-cote-d-azur monaco italy/nord-ovest"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=150 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 138 Tonnen/Baken, 114 Feuer, 14 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=124; MIN_LIGHTS=102 ;;
   fr-provence)
     TAG=revierkarte-fr-provence; AREA="Provence, Toulon und Bandol bis Marseille"
     W=4.90; S=43.00; E=5.90; N=43.45
     OSM="france/provence-alpes-cote-d-azur"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 72 Tonnen/Baken, 77 Feuer, 9 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=64; MIN_LIGHTS=69 ;;
   fr-rhone)
     TAG=revierkarte-fr-rhone; AREA="Camargue und Étang de Berre, Port-Saint-Louis bis Saint-Chamas"
     W=4.40; S=43.30; E=5.25; N=43.60
@@ -261,7 +266,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-fr-corse; AREA="Korsika, Bastia, Calvi, Ajaccio, Bonifacio und Porto-Vecchio"
     W=8.50; S=41.30; E=9.60; N=43.05
     OSM="france/corse"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 56 Tonnen/Baken, 55 Feuer, 6 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=50; MIN_LIGHTS=49 ;;
   fr-occitanie)
     TAG=revierkarte-fr-occitanie; AREA="Languedoc-Roussillon, Port-Camargue und Sète bis Cerbère"
     W=2.95; S=42.40; E=4.25; N=43.62
@@ -276,7 +282,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-barcelona; AREA="Maresme, Barcelona und Garraf, Blanes bis Torredembarra"
     W=1.35; S=41.08; E=2.85; N=41.70
     OSM="spain/cataluna"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=100 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 67 Tonnen/Baken, 45 Feuer, 0 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=60; MIN_LIGHTS=40 ;;
   es-ebre)
     TAG=revierkarte-es-ebre; AREA="Tarragona, Costa Daurada und Ebro-Delta"
     W=0.45; S=40.48; E=1.45; N=41.18
@@ -286,12 +293,14 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-azahar; AREA="Costa del Azahar und Valencia, Vinaròs bis Valencia"
     W=-0.45; S=39.30; E=0.65; N=40.60
     OSM="spain/valencia spain/aragon"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 34 Tonnen/Baken, 51 Feuer, 0 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=30; MIN_LIGHTS=45 ;;
   es-costablanca)
     TAG=revierkarte-es-costablanca; AREA="Valencia Süd und Costa Blanca, Gandia bis Pilar de la Horadada"
     W=-0.85; S=37.80; E=0.40; N=39.30
     OSM="spain/valencia spain/murcia"; NO_BSH=1
-    MIN_TILES_MB=20; MIN_SEAMARKS=60 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 34 Tonnen/Baken, 57 Feuer, 5 Wracks
+    MIN_TILES_MB=20; MIN_SEAMARKS=30; MIN_LIGHTS=51 ;;
   es-murcia)
     TAG=revierkarte-es-murcia; AREA="Murcia, San Pedro del Pinatar bis Águilas"
     W=-1.75; S=37.30; E=-0.60; N=37.90
@@ -301,7 +310,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-almeria; AREA="Almería, Villaricos bis Adra"
     W=-3.15; S=36.55; E=-1.55; N=37.45
     OSM="spain/andalucia"; NO_BSH=1
-    MIN_TILES_MB=15; MIN_SEAMARKS=30 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 6 Tonnen/Baken, 36 Feuer, 1 Wracks
+    MIN_TILES_MB=15; MIN_SEAMARKS=5; MIN_LIGHTS=32 ;;
   es-costadelsol)
     TAG=revierkarte-es-costadelsol; AREA="Granada, Málaga und Costa del Sol, Motril bis La Línea"
     W=-5.45; S=36.05; E=-2.95; N=36.85
@@ -311,7 +321,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-ibiza; AREA="Ibiza und Formentera"
     W=1.10; S=38.60; E=1.70; N=39.15
     OSM="spain/islas-baleares"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=20 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 17 Tonnen/Baken, 32 Feuer, 0 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=15; MIN_LIGHTS=28 ;;
   es-mallorca)
     TAG=revierkarte-es-mallorca; AREA="Mallorca mit Cabrera"
     W=2.25; S=39.10; E=3.55; N=40.00
@@ -321,7 +332,8 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-es-menorca; AREA="Menorca"
     W=3.75; S=39.78; E=4.36; N=40.12
     OSM="spain/islas-baleares"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=20 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 5 Tonnen/Baken, 34 Feuer, 0 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=4; MIN_LIGHTS=30 ;;
   it-ligurien)
     TAG=revierkarte-it-ligurien; AREA="Ligurien, Ventimiglia bis La Spezia"
     W=7.45; S=43.70; E=10.10; N=44.45
@@ -356,39 +368,46 @@ case "${REGION:-ostfriesland}" in
     TAG=revierkarte-hr-sueddalmatien; AREA="Süddalmatien, Korčula bis Cavtat"
     W=16.52; S=42.52; E=18.30; N=43.18
     OSM="croatia bosnia-herzegovina montenegro"; NO_BSH=1  # Neum (BiH), Bucht von Kotor (ME) am Südostrand
-    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 20 Tonnen/Baken, 109 Feuer, 3 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=18; MIN_LIGHTS=98 ;;
   # Griechenland (Watt'n Freund #651, Etappe G1 Ionisch): Seezeichen aus OSM, Tiefen nur EMODnet, alle Strecken ungeprüft
   gr-korfu)
     TAG=revierkarte-gr-korfu; AREA="Korfu, Paxos und Preveza"
     W=19.55; S=38.85; E=20.85; N=39.90
     OSM="greece albania"; NO_BSH=1  # albanische Küste gegenüber Korfu
-    MIN_TILES_MB=8; MIN_SEAMARKS=60 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 33 Tonnen/Baken, 36 Feuer, 7 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=29; MIN_LIGHTS=32 ;;
   gr-ionisch)
     TAG=revierkarte-gr-ionisch; AREA="Lefkada, Meganisi, Ithaka, Kefalonia und Zakynthos"
     W=20.30; S=37.60; E=21.10; N=38.95
     OSM="greece"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=80 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 48 Tonnen/Baken, 61 Feuer, 2 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=43; MIN_LIGHTS=54 ;;
   gr-saronisch)
     TAG=revierkarte-gr-saronisch; AREA="Attika, Saronischer und Argolischer Golf"
     W=22.70; S=37.15; E=24.15; N=38.05
     OSM="greece"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=60 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 63 Tonnen/Baken, 146 Feuer, 41 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=56; MIN_LIGHTS=131 ;;
   gr-kykladen)
     TAG=revierkarte-gr-kykladen; AREA="Kykladen: Kythnos bis Amorgos"
     W=24.25; S=36.25; E=25.95; N=37.95
     OSM="greece"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 59 Tonnen/Baken, 102 Feuer, 15 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=53; MIN_LIGHTS=91 ;;
   gr-dodekanes)
     TAG=revierkarte-gr-dodekanes; AREA="Dodekanes: Leros bis Rhodos"
     W=26.40; S=35.85; E=28.30; N=37.45
     OSM="greece turkey"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 24 Tonnen/Baken, 115 Feuer, 3 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=21; MIN_LIGHTS=103 ;;
   gr-sporaden)
     TAG=revierkarte-gr-sporaden; AREA="Sporaden: Skyros bis Volos"
     W=22.80; S=37.90; E=24.85; N=39.45
     OSM="greece"; NO_BSH=1
-    MIN_TILES_MB=8; MIN_SEAMARKS=40 ;;
+    # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 36 Tonnen/Baken, 176 Feuer, 24 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=32; MIN_LIGHTS=158 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N
-export TAG AREA MIN_TILES_MB MIN_SEAMARKS NO_BSH DEPTHS_TIMEOUT OSM_SOURCE
+export TAG AREA MIN_TILES_MB MIN_SEAMARKS MIN_LIGHTS NO_BSH DEPTHS_TIMEOUT OSM_SOURCE

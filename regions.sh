@@ -407,6 +407,21 @@ case "${REGION:-ostfriesland}" in
     OSM="greece"; NO_BSH=1
     # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 36 Tonnen/Baken, 176 Feuer, 24 Wracks
     MIN_TILES_MB=8; MIN_SEAMARKS=32; MIN_LIGHTS=158 ;;
+  gr-chalkidiki)
+    TAG=revierkarte-gr-chalkidiki; AREA="Chalkidiki, Thessaloniki, Thassos und Kavala"
+    W=22.70; S=39.40; E=24.95; N=41.00
+    OSM="greece"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=20; MIN_LIGHTS=40 ;;
+  gr-limnos-lesbos)
+    TAG=revierkarte-gr-limnos-lesbos; AREA="Limnos und Lesbos"
+    W=24.85; S=38.75; E=26.75; N=40.15
+    OSM="greece turkey"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=10; MIN_LIGHTS=30 ;;
+  gr-chios-samos)
+    TAG=revierkarte-gr-chios-samos; AREA="Chios, Ikaria und Samos"
+    W=24.80; S=37.45; E=27.15; N=38.80
+    OSM="greece turkey"; NO_BSH=1
+    MIN_TILES_MB=8; MIN_SEAMARKS=10; MIN_LIGHTS=30 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

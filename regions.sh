@@ -425,6 +425,12 @@ case "${REGION:-ostfriesland}" in
     OSM="greece turkey"; NO_BSH=1
     # OSM kennt dort kaum Tonnen, gemessen am 31.12.2026: 14 Tonnen/Baken, 120 Feuer, 1 Wracks (frische OSM-Zählung gleich)
     MIN_TILES_MB=8; MIN_SEAMARKS=12; MIN_LIGHTS=108 ;;
+  gr-kreta)
+    TAG=revierkarte-gr-kreta; AREA="Kreta: Chania bis Sitia"
+    W=23.45; S=34.80; E=26.40; N=35.75
+    OSM="greece"; NO_BSH=1
+    # OSM kennt dort kaum Tonnen, gemessen am 02.01.2027: 5 Tonnen/Baken, 77 Feuer, 4 Wracks
+    MIN_TILES_MB=8; MIN_SEAMARKS=4; MIN_LIGHTS=69 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

@@ -440,7 +440,7 @@ case "${REGION:-ostfriesland}" in
   it-sizilien)
     TAG=revierkarte-it-sizilien; AREA="Sizilien rundum mit Liparischen und Ägadischen Inseln, Ustica, Pantelleria, Linosa und Lampedusa"
     W=11.80; S=35.30; E=15.75; N=38.90
-    OSM="italy/isole italy/sud"; NO_BSH=1  # Kalabrien an der Straße von Messina gehört zum Rahmen
+    OSM="italy/isole italy/sud malta"; NO_BSH=1  # Kalabrien (Straße von Messina) und Malta/Gozo liegen im Rahmen
     # gemessen am 02.01.2027 im netz-Vorbau: 242 Feuer, etwa 50 Tonnen/Baken; Grenzen mit Abstand (Kartenbau zählt anders)
     MIN_TILES_MB=10; MIN_SEAMARKS=30; MIN_LIGHTS=160 ;;
   cy-sued)

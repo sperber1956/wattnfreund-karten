@@ -431,6 +431,12 @@ case "${REGION:-ostfriesland}" in
     OSM="greece"; NO_BSH=1
     # OSM kennt dort kaum Tonnen, gemessen am 02.01.2027 im Kartenbau: 3 Tonnen/Baken, 71 Feuer, 4 Wracks
     MIN_TILES_MB=8; MIN_SEAMARKS=3; MIN_LIGHTS=64 ;;
+  cy-sued)
+    TAG=revierkarte-cy-sued; AREA="Zypern Süd: Latchi bis Agia Napa"
+    W=32.15; S=34.45; E=34.15; N=35.25
+    OSM="cyprus"; NO_BSH=1
+    # gemessen am 02.01.2027 im OSM-Auszug: 113 Tonnen/Baken, 45 Feuer, 37 Wracks; Grenzen mit Abstand, Kartenbau zählt etwas weniger
+    MIN_TILES_MB=8; MIN_SEAMARKS=60; MIN_LIGHTS=30 ;;
   *) echo "Unbekanntes Revier: $REGION" >&2; exit 1 ;;
 esac
 BBOX=$W,$S,$E,$N

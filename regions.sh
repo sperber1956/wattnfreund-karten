@@ -431,6 +431,12 @@ case "${REGION:-ostfriesland}" in
     OSM="greece"; NO_BSH=1
     # OSM kennt dort kaum Tonnen, gemessen am 02.01.2027 im Kartenbau: 3 Tonnen/Baken, 71 Feuer, 4 Wracks
     MIN_TILES_MB=8; MIN_SEAMARKS=3; MIN_LIGHTS=64 ;;
+  it-sardinien)
+    TAG=revierkarte-it-sardinien; AREA="Sardinien rundum mit La Maddalena, Sant'Antioco und San Pietro"
+    W=8.10; S=38.80; E=9.90; N=41.35
+    OSM="italy/isole"; NO_BSH=1  # Rahmen reicht bis Bonifacio (Korsika-Südspitze), Landkacheln dort leer
+    # gemessen am 02.01.2027 im OSM-Auszug (netz-Bau): 71 Tonnen/Baken, 224 Feuer; Grenzen mit Abstand
+    MIN_TILES_MB=10; MIN_SEAMARKS=45; MIN_LIGHTS=150 ;;
   cy-sued)
     TAG=revierkarte-cy-sued; AREA="Zypern Süd: Latchi bis Agia Napa"
     W=32.15; S=34.45; E=34.15; N=35.25
